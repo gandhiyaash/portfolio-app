@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const stack = [
     { category: "Frontend", items: ["React 19", "Next.js", "TypeScript", "Redux Toolkit", "Zustand", "React Query / RTK Query", "Tailwind CSS", "MUI", "shadcn/ui"] },
     { category: "Mobile", items: ["React Native", "Expo"] },
-    { category: "Backend", items: ["Java 21 / Spring Boot", "Node.js", "REST APIs", "WebSockets"] },
+    { category: "Backend", items: ["Java 21 / Spring Boot", "Python", "Node.js", "REST APIs", "WebSockets"] },
     { category: "Data", items: ["PostgreSQL", "PostGIS", "Redis", "Supabase"] },
     { category: "Infrastructure", items: ["AWS", "Docker", "CI/CD", "Vercel"] },
     { category: "Payments & Integrations", items: ["Stripe", "Firebase", "Google Maps", "Razorpay"] },
@@ -31,7 +31,7 @@ const timeline = [
     {
         role: "Backend / Platform Engineer",
         company: "Barclays",
-        description: "Owned and contributed to data pipeline and reporting systems in a large-scale financial environment. Improved pipeline throughput and reliability through query optimisation, infrastructure improvements and more resilient service design. Built Dockerised services with automated CI/CD under strict security, compliance and distributed-systems standards.",
+        description: "Worked in a team migrating trade data from a legacy database to AWS S3. Co-wrote the Python scripts that sorted trades by business rules, keeping some on-premises and sending the rest to S3 as Parquet files. Used a job scheduler to run the jobs, and AWS Glue and Athena to test the migrated data.",
     },
     {
         role: "Robotic Process Automation Consultant",
