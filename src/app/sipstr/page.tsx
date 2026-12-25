@@ -62,7 +62,7 @@ export default function SipstrCaseStudy() {
             ground="ground-orange"
             title="Sipstr"
             subtitle="An alcohol delivery marketplace connecting customers, stores, drivers and admins. I led engineering and built four of its apps."
-            tags={["React Native", "Expo", "React", "Next.js", "TypeScript", "Socket.io", "Redis", "Stripe", "Spring Boot"]}
+            tags={["React Native", "Expo", "React", "Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "Firebase", "Stripe"]}
             role="Lead engineer on frontend and mobile, contributor on the backend"
             links={<StoreLinks />}
             heroVisual={<HeroDevices />}
@@ -83,7 +83,7 @@ export default function SipstrCaseStudy() {
                         { id: "driver", label: "Driver app", x: 110, y: 245 },
                         { id: "web", label: "Vendor / admin web", x: 110, y: 335 },
                         { id: "api", label: "Spring Boot API", x: 400, y: 200 },
-                        { id: "redis", label: "Redis + Socket.io", x: 690, y: 90 },
+                        { id: "push", label: "Push notifications", x: 690, y: 90 },
                         { id: "db", label: "PostgreSQL", x: 690, y: 200 },
                         { id: "stripe", label: "Stripe", x: 690, y: 310 },
                     ]}
@@ -92,7 +92,7 @@ export default function SipstrCaseStudy() {
                         { source: "store", target: "api" },
                         { source: "driver", target: "api" },
                         { source: "web", target: "api" },
-                        { source: "api", target: "redis" },
+                        { source: "api", target: "push" },
                         { source: "api", target: "db" },
                         { source: "api", target: "stripe" },
                     ]}
@@ -101,7 +101,7 @@ export default function SipstrCaseStudy() {
             tradeoffs={[
                 { title: "A new-order alarm staff can't miss", desc: "I built the Store Ops tablet app from scratch around an alert that keeps ringing on the alarm audio channel until someone taps it, including for scheduled orders. Offline handling and crash reporting back it up." },
                 { title: "Drawn delivery zones instead of a radius", desc: "Admins draw zones on Google Maps, freehand or by uploading KML/KMZ files, so coverage matches real boundaries." },
-                { title: "Order updates that feel instant", desc: "Status changes appear immediately in the vendor portal, then reconcile with the server. Background polling catches anything a dropped connection misses." },
+                { title: "Order updates that feel instant", desc: "Status changes appear immediately in the vendor portal, then reconcile with the server. Regular checks and push notifications bring in new orders." },
                 { title: "Menus that match each role", desc: "Permission-filtered menus and role-gated components mean store staff only see what they can act on." },
                 { title: "Safer payments", desc: "On the backend, I contributed to the rebuilt Stripe system with saved cards and off-session payments, served proof-of-delivery photos through presigned URLs, and restricted order access to the user who owns the order." },
             ]}
