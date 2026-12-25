@@ -1,21 +1,35 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Yash Gandhi, full-stack product engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image() {
+const stop = { width: 52, height: 52, borderRadius: 26, border: "11px solid #0d1b19", background: "#fff" };
+
+export default async function Image() {
+    const overpass = await readFile(join(process.cwd(), "node_modules/@fontsource/overpass/files/overpass-latin-900-normal.woff"));
+    const logo = await readFile(join(process.cwd(), "src/app/icon.svg"), "base64");
+
     return new ImageResponse(
         (
-            <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#131313", color: "#fff", padding: 80, borderLeft: "16px solid #F7931A" }}>
-                <div style={{ fontSize: 36, color: "#dbc2ae" }}>Yash Gandhi</div>
-                <div style={{ display: "flex", flexDirection: "column", fontSize: 84, lineHeight: 1.1 }}>
-                    <span>Web and mobile products,</span>
-                    <span style={{ color: "#F7931A" }}>built end to end</span>
+            <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#ff5a0a", color: "#0d1b19", padding: "56px 72px", fontFamily: "Overpass", position: "relative" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 40, letterSpacing: "-0.03em" }}>
+                    <img src={`data:image/svg+xml;base64,${logo}`} width={72} height={72} alt="" />
+                    Yash Gandhi
                 </div>
-                <div style={{ fontSize: 32, color: "#dbc2ae" }}>React · React Native · Spring Boot</div>
+                <div style={{ display: "flex", flexDirection: "column", fontSize: 116, lineHeight: 0.92, letterSpacing: "-0.045em" }}>
+                    <span>Web and mobile</span>
+                    <span>products, built</span>
+                    <span>end to end</span>
+                </div>
+                <div style={{ fontSize: 34, letterSpacing: "-0.02em" }}>React · React Native · Spring Boot</div>
+                <div style={{ position: "absolute", left: 830, top: 453, width: 370, height: 16, background: "#fff" }} />
+                <div style={{ position: "absolute", left: 800, top: 435, ...stop }} />
+                <div style={{ position: "absolute", left: 1010, top: 435, ...stop }} />
             </div>
         ),
-        size,
+        { ...size, fonts: [{ name: "Overpass", data: overpass, weight: 900 }] },
     );
 }

@@ -3,24 +3,13 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 // Bundled from npm so builds don't depend on downloading fonts from Google.
-const inter = localFont({
-  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  weight: "100 900",
-  variable: "--ff-inter",
-  display: "swap",
-});
-const syne = localFont({
-  src: "../../node_modules/@fontsource-variable/syne/files/syne-latin-wght-normal.woff2",
-  weight: "400 800",
-  variable: "--ff-syne",
-  display: "swap",
-});
-const ibmPlexMono = localFont({
+const overpass = localFont({
   src: [
-    { path: "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", weight: "400" },
-    { path: "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-700-normal.woff2", weight: "700" },
+    { path: "../../node_modules/@fontsource/overpass/files/overpass-latin-400-normal.woff2", weight: "400" },
+    { path: "../../node_modules/@fontsource/overpass/files/overpass-latin-700-normal.woff2", weight: "700" },
+    { path: "../../node_modules/@fontsource/overpass/files/overpass-latin-900-normal.woff2", weight: "900" },
   ],
-  variable: "--ff-plex-mono",
+  variable: "--ff-overpass",
   display: "swap",
 });
 
@@ -39,15 +28,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        {/* Only the icons in icon_names are loaded. Add new ones there, in alphabetical order. */}
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=account_tree,arrow_back,arrow_forward,build_circle,calendar_month,check_circle,developer_board,error,grid_view,open_in_new,rocket_launch,send,sync&display=block" rel="stylesheet" />
-      </head>
-      <body
-        className={`${inter.variable} ${syne.variable} ${ibmPlexMono.variable} antialiased font-body overflow-x-hidden bg-background text-on-background`}
-      >
-        <div className="grain-overlay" aria-hidden="true" />
+    <html lang="en" data-scroll-behavior="smooth" className={overpass.variable}>
+      <body className="ground-paper antialiased">
+        <a href="#main" className="ground-ink fixed left-4 top-3 z-[70] -translate-y-24 rounded-lg px-5 py-3 font-bold focus:translate-y-0">Skip to content</a>
         {children}
       </body>
     </html>

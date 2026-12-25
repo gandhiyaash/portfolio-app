@@ -1,16 +1,33 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
 import { ClosingCta } from "@/components/ClosingCta";
-import { ProductShots } from "@/components/ProductShots";
-import { WorkList } from "@/components/WorkList";
+import { Footer } from "@/components/Footer";
+import { Icon } from "@/components/Icon";
+import { MagnifiedDevice } from "@/components/MagnifiedDevice";
+import { Nav } from "@/components/Nav";
+import { OrderStage } from "@/components/OrderStage";
+import { RouteSteps } from "@/components/RouteSteps";
+import { StoreLinks } from "@/components/StoreLinks";
+import { CALENDLY } from "@/lib/links";
+import { kaps, sipstr } from "@/lib/shots";
 
 export const metadata: Metadata = {
     title: "Yash Gandhi | Full-Stack Product Engineer",
     description: "I build web and mobile products end to end with React, React Native and Spring Boot. Work includes Sipstr, live on the App Store and Google Play.",
     alternates: { canonical: "/" },
 };
+
+const sipstrPoints = [
+    "Built four apps: customer, in-store tablet, driver and marketing site.",
+    "Customer app of about 40 screens, with Stripe payments, saved cards and an age-verification gate.",
+    "Store tablet app with a live order queue and an alarm that rings until staff respond.",
+];
+
+const kapsPoints = [
+    "Built the React admin portal from an empty repository as its main engineer: 30+ modules.",
+    "Wrote the approval engine behind three-level driver KYC.",
+    "Made admin access follow each person's assigned area.",
+];
 
 const background = [
     { place: "Client products", role: "Lead engineer", detail: "Marketplaces, mobile apps and operations portals, from first commit to store release." },
@@ -25,82 +42,129 @@ const steps = [
     { title: "Hand over properly", detail: "Deployed, tested and documented, so your team can own it without me." },
 ];
 
-const heading = "font-syne text-[clamp(1.375rem,7.4vw,1.875rem)] md:text-5xl font-extrabold tight-tracked text-white uppercase";
-
 export default function Home() {
     return (
-        <div className="min-h-screen bg-background selection:bg-primary/30">
+        <>
             <Nav />
-            <main>
-                <section className="relative px-6 md:px-8 lg:px-20 pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden hero-gradient">
-                    <div className="absolute inset-0 canvas-grid opacity-20 pointer-events-none" />
-                    <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center">
-                        <div>
-                            <h1 className="font-syne text-[clamp(1.65rem,8.2vw,2.5rem)] lg:text-[clamp(2.25rem,3.9vw,3.75rem)] font-extrabold tight-tracked text-white leading-[1.08] uppercase mb-7">
-                                Web and mobile products, <span className="text-[#F7931A]">built end to end</span>
-                            </h1>
-                            <p className="font-body text-lg md:text-xl text-on-surface-variant max-w-xl leading-relaxed mb-9">
+            <main id="main">
+                {/* On wide screens the height leaves room for the devices below the headline's first line */}
+                <section className="ground-orange relative flex flex-col overflow-hidden lg:min-h-[min(23rem+37vw,71rem)]">
+                    <div className="shell pt-20 md:pt-28">
+                        <h1 className="type-hero relative z-10">
+                            Web and mobile products, <br className="hidden md:block" />
+                            built end to end
+                        </h1>
+                        <div className="relative z-10 mt-5 lg:mt-10 lg:mb-14 lg:w-[30%]">
+                            <p className="max-w-2xl leading-normal lg:text-xl lg:leading-normal">
                                 I&apos;m Yash, a full-stack engineer with 5+ years of experience. I build with React, React Native and Spring Boot, and take products from first commit to the app stores.
                             </p>
-                            <div className="flex flex-col sm:flex-row gap-4">
-                                <Link href="#work" className="bg-gradient-to-br from-[#F7931A] to-[#FFB874] text-[#4b2800] px-7 py-4 font-mono text-sm font-bold text-center hover:shadow-[0_0_24px_rgba(247,147,26,0.4)] transition-shadow">
+                            <div className="mt-6 flex flex-wrap gap-2.5 lg:mt-8 lg:gap-3">
+                                <Link href="#work" className="btn btn-solid max-sm:!px-3.5 max-sm:text-base">
                                     See my work
+                                    <Icon name="arrowDown" />
                                 </Link>
-                                <a href="https://calendly.com/letyashknow" target="_blank" rel="noopener noreferrer" className="border border-[#F7931A]/50 text-[#F7931A] px-7 py-4 font-mono text-sm font-bold text-center hover:bg-[#F7931A]/10 transition-colors">
-                                    Book a 30-min call
-                                </a>
+                                <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-line max-sm:!px-3.5 max-sm:text-base">Book a 30-min call</a>
                             </div>
                         </div>
-                        <ProductShots shot="orders" eager />
                     </div>
+                    <OrderStage />
                 </section>
 
-                <section id="work" className="scroll-mt-16 px-6 md:px-8 lg:px-20 pt-20 md:pt-28 bg-[#0A0A0A]">
-                    <div className="max-w-7xl mx-auto">
-                        <h2 className={`${heading} mb-12`}>Selected work</h2>
-                        <WorkList />
-                    </div>
-                </section>
+                <section id="work" className="scroll-mt-16 md:scroll-mt-20" aria-labelledby="work-heading">
+                    <h2 id="work-heading" className="shell type-sub pt-16 max-lg:pb-4 md:pt-24">Selected work</h2>
 
-                <section className="px-6 md:px-8 lg:px-20 py-24 md:py-32 bg-[#0A0A0A]">
-                    <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12">
+                    <article className="shell grid gap-12 overflow-x-clip pt-10 pb-24 md:pb-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:items-center lg:gap-20">
                         <div>
-                            <h2 className={`${heading} mb-6`}>Background</h2>
-                            <Link href="/about" className="font-mono text-sm text-[#F7931A] underline underline-offset-4 hover:text-white transition-colors">More about me</Link>
+                            <h3 className="text-[clamp(5rem,14vw,14rem)] leading-[0.85] font-black tracking-[-0.06em]">Sipstr</h3>
+                            <p className="mt-3 font-bold md:mt-5">Live on the App Store and Google Play</p>
+                            <p className="type-sub mt-6 !font-bold">An alcohol delivery marketplace connecting customers, stores, drivers and admins.</p>
+                            <ul className="mt-6">
+                                {sipstrPoints.map(point => <li key={point} className="border-t border-rule py-4 text-muted">{point}</li>)}
+                            </ul>
+                            <div className="mt-4 flex flex-col items-start gap-4">
+                                <Link href="/sipstr" className="btn btn-solid">
+                                    Read the Sipstr case study
+                                    <Icon name="arrowRight" />
+                                </Link>
+                                <StoreLinks />
+                            </div>
                         </div>
-                        <dl>
-                            {background.map(item => (
-                                <div key={item.place} className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 py-6 border-t border-white/10 first:border-t-0 first:pt-0">
-                                    <dt>
-                                        <span className="block font-body text-lg font-semibold text-white">{item.place}</span>
-                                        <span className="font-body text-sm text-on-surface-variant">{item.role}</span>
-                                    </dt>
-                                    <dd className="font-body text-on-surface-variant leading-relaxed">{item.detail}</dd>
+                        <div className="lay-flat max-lg:order-first max-lg:mt-4 max-lg:mb-16 lg:-mr-[14vw]">
+                            <div className="w-[150%] sm:w-full">
+                                <MagnifiedDevice
+                                    kind="tablet"
+                                    shot={sipstr.substitute}
+                                    sizes="(min-width: 1024px) 65vw, (min-width: 640px) 90vw, 135vw"
+                                    region={{ x: 10, y: 548, width: 640, height: 136 }}
+                                    detailClassName="-bottom-[24%] left-[3%] w-[60%] sm:-bottom-[17%] sm:left-[34%] sm:w-[46%] lg:left-[33%] lg:w-[44%]"
+                                    detailSizes="(min-width: 640px) 90vw, 180vw"
+                                />
+                            </div>
+                        </div>
+                    </article>
+
+                    <article className="ground-teal overflow-clip">
+                        <div className="shell pt-20 pb-20 md:pt-32 md:pb-28">
+                            <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-20">
+                                <h3 className="text-[clamp(5rem,14vw,14rem)] leading-[0.8] font-black tracking-[-0.06em]">KAPS</h3>
+                                <div className="max-w-2xl">
+                                    <p className="mb-3 font-bold text-route">Client project</p>
+                                    <p className="type-sub !font-bold">The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services.</p>
                                 </div>
-                            ))}
-                        </dl>
-                    </div>
+                            </div>
+                            <figure className="mt-14 md:mt-20">
+                                <div className="lay-flat max-md:w-[175%] lg:mx-auto lg:w-[86%]">
+                                    <MagnifiedDevice
+                                        kind="browser"
+                                        shot={kaps.review}
+                                        sizes="(min-width: 1024px) 78vw, (min-width: 768px) 92vw, 165vw"
+                                        region={{ x: 280, y: 446, width: 340, height: 76 }}
+                                        detailClassName="-bottom-[9%] left-[2%] w-[50%] md:-bottom-[7%] md:left-auto md:-right-[2%] md:w-[52%]"
+                                        detailSizes="(min-width: 768px) 170vw, 330vw"
+                                    />
+                                </div>
+                                <figcaption className="mt-20 text-base text-muted md:mt-14 lg:ml-[7%]">Driver KYC review in the admin portal, shown with sample data</figcaption>
+                            </figure>
+                            <ul className="mt-12 grid gap-x-12 md:mt-20 md:grid-cols-3">
+                                {kapsPoints.map(point => <li key={point} className="border-t border-rule py-5">{point}</li>)}
+                            </ul>
+                            <Link href="/kaps" className="btn btn-solid mt-8">
+                                Read the KAPS case study
+                                <Icon name="arrowRight" />
+                            </Link>
+                        </div>
+                    </article>
                 </section>
 
-                <section className="px-6 md:px-8 lg:px-20 py-24 md:py-32 border-t border-white/5">
-                    <div className="max-w-7xl mx-auto">
-                        <h2 className={`${heading} mb-14`}>How I work</h2>
-                        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-                            {steps.map((step, i) => (
-                                <li key={step.title} className="border-t-2 border-[#F7931A] pt-5">
-                                    <span className="font-mono text-sm text-[#F7931A]">{i + 1}</span>
-                                    <h3 className="font-body text-lg font-semibold text-white mt-2 mb-2">{step.title}</h3>
-                                    <p className="font-body text-on-surface-variant leading-relaxed">{step.detail}</p>
-                                </li>
-                            ))}
-                        </ol>
-                        <Link href="/services" className="inline-block mt-14 font-mono text-sm text-[#F7931A] underline underline-offset-4 hover:text-white transition-colors">See services, including fractional CTO</Link>
+                <section className="shell py-24 md:py-36">
+                    <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 md:mb-16">
+                        <h2 className="type-title">Background</h2>
+                        <Link href="/about" className="text-link">More about me</Link>
+                    </div>
+                    <dl>
+                        {background.map(item => (
+                            <div key={item.place} className="rise grid gap-3 border-t-2 border-fg py-7 md:grid-cols-[1.4fr_1fr] md:items-baseline md:gap-12 md:py-9">
+                                <dt>
+                                    <span className="type-heading block">{item.place}</span>
+                                    <span className="mt-2 block font-bold">{item.role}</span>
+                                </dt>
+                                <dd className="max-w-lg text-muted">{item.detail}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </section>
+
+                <section className="ground-yellow overflow-clip">
+                    <div className="shell py-20 md:py-32">
+                        <h2 className="rise type-title mb-14 md:mb-24">How I work</h2>
+                        <RouteSteps steps={steps} />
+                        <Link href="/services" className="text-link mt-14 md:mt-20">See services, including fractional CTO</Link>
                     </div>
                 </section>
 
                 <ClosingCta />
             </main>
             <Footer />
-        </div>
+        </>
     );
 }

@@ -2,78 +2,91 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Logo } from "./Logo";
+
+const links = [
+    { label: "Home", href: "/", covers: ["/"] },
+    { label: "Services", href: "/services", covers: ["/services"] },
+    { label: "Case studies", href: "/experience", covers: ["/experience", "/sipstr", "/kaps"] },
+    { label: "About", href: "/about", covers: ["/about"] },
+];
+
+const subscribeToScroll = (onChange: () => void) => {
+    window.addEventListener("scroll", onChange, { passive: true });
+    return () => window.removeEventListener("scroll", onChange);
+};
 
 export const Nav = () => {
     const pathname = usePathname();
-    const isActive = (path: string) => pathname === path;
-    const [scrolled, setScrolled] = useState(false);
+    const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 16, () => false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const toggleRef = useRef<HTMLButtonElement>(null);
+    const current = links.findIndex(link => link.covers.includes(pathname));
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 60);
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
+        if (!menuOpen) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key !== "Escape") return;
+            setMenuOpen(false);
+            toggleRef.current?.focus();
+        };
+        document.body.classList.add("max-md:overflow-hidden");
+        window.addEventListener("keydown", onKeyDown);
+        return () => {
+            document.body.classList.remove("max-md:overflow-hidden");
+            window.removeEventListener("keydown", onKeyDown);
+        };
+    }, [menuOpen]);
+
+    // At the top the bar takes on the page's own colour; once scrolled it becomes a solid strip.
+    const pageTone = pathname === "/kaps" ? "text-[#f3faf7] [--fg:#f3faf7]" : "text-ink [--fg:#0d1b19]";
+    const tone = scrolled && !menuOpen ? "ground-paper shadow-[0_1px_0_rgb(13_27_25/0.15)]" : menuOpen ? "text-ink [--fg:#0d1b19]" : pageTone;
 
     return (
         <>
-        <motion.nav 
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className={`fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-8 max-w-full border-b transition-all duration-300 ${scrolled ? "bg-[#0A0A0A]/95 backdrop-blur-2xl border-white/8 py-3 shadow-[0_1px_20px_rgba(0,0,0,0.5)]" : "glass-dark border-white/5 py-4"}`}
-        >
-            <Link href="/" className="flex items-center gap-3 group">
-                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_8px_#34d399]"></span>
-                <div className="flex flex-col">
-                    <span className="text-xl font-bold tracking-tighter text-white font-syne uppercase leading-none group-hover:text-[#F7931A] transition-colors">Yash Gandhi</span>
-                    <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-[0.15em] leading-tight opacity-80">Full-Stack Engineer</span>
-                </div>
-            </Link>
-            <div className="hidden md:flex items-center gap-8">
-                <Link href="/" className={`font-mono text-xs uppercase tracking-widest transition-all ${isActive('/') ? 'text-[#F7931A] border-b-2 border-[#F7931A] pb-1' : 'text-[#E5E2E1] opacity-70 hover:opacity-100 hover:text-[#F7931A]'}`}>Home</Link>
-                <Link href="/services" className={`font-mono text-xs uppercase tracking-widest transition-all ${isActive('/services') ? 'text-[#F7931A] border-b-2 border-[#F7931A] pb-1' : 'text-[#E5E2E1] opacity-70 hover:opacity-100 hover:text-[#F7931A]'}`}>Services</Link>
-                <Link href="/experience" className={`font-mono text-xs uppercase tracking-widest transition-all ${isActive('/experience') || pathname.includes('/sipstr') || pathname.includes('/kaps') ? 'text-[#F7931A] border-b-2 border-[#F7931A] pb-1' : 'text-[#E5E2E1] opacity-70 hover:opacity-100 hover:text-[#F7931A]'}`}>Case Studies</Link>
-                <Link href="/about" className={`font-mono text-xs uppercase tracking-widest transition-all ${isActive('/about') ? 'text-[#F7931A] border-b-2 border-[#F7931A] pb-1' : 'text-[#E5E2E1] opacity-70 hover:opacity-100 hover:text-[#F7931A]'}`}>About</Link>
-            </div>
-            <div className="flex items-center gap-3">
-                <Link href="/about#contact" className="hidden md:block bg-gradient-to-r from-[#F7931A] to-[#FFB874] text-[#4b2800] font-mono font-bold px-6 py-2 uppercase text-xs tracking-tighter active:scale-95 transition-all duration-150 hover:shadow-[0_0_15px_rgba(34,197,94,0.4)]">
-                    Start a Project
-                </Link>
-                {/* Burger button — mobile only */}
-                <button
-                    className="md:hidden flex flex-col justify-center items-center w-9 h-9 gap-[5px] group"
-                    aria-expanded={menuOpen}
-                    aria-label={menuOpen ? "Close menu" : "Open menu"}
-                    onClick={() => setMenuOpen(v => !v)}
-                >
-                    <span className={`block w-6 h-0.5 bg-white transition-all duration-300 origin-center ${menuOpen ? "rotate-45 translate-y-[7px]" : ""}`} />
-                    <span className={`block w-6 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "opacity-0 scale-x-0" : ""}`} />
-                    <span className={`block w-6 h-0.5 bg-white transition-all duration-300 origin-center ${menuOpen ? "-rotate-45 -translate-y-[7px]" : ""}`} />
-                </button>
-            </div>
-        </motion.nav>
+            <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${tone}`}>
+                <div className="shell flex h-16 items-center justify-between md:h-20">
+                    <Link href="/" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center gap-3 text-xl font-black tracking-[-0.03em] lg:text-2xl">
+                        <Logo className="size-9 md:size-10" />
+                        <span className="pt-1">Yash Gandhi</span>
+                    </Link>
 
-        {/* Mobile drawer */}
-        <motion.div
-            initial={false}
-            inert={!menuOpen}
-            animate={menuOpen ? { x: 0, opacity: 1 } : { x: "100%", opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-[#0A0A0A]/97 backdrop-blur-2xl flex flex-col pt-24 px-8 pb-12 md:hidden"
-        >
-            <nav className="flex flex-col gap-8 flex-1">
-                <Link href="/" onClick={() => setMenuOpen(false)} className={`font-syne text-3xl font-extrabold uppercase tracking-tight transition-all ${isActive('/') ? 'text-[#F7931A]' : 'text-white hover:text-[#F7931A]'}`}>Home</Link>
-                <Link href="/services" onClick={() => setMenuOpen(false)} className={`font-syne text-3xl font-extrabold uppercase tracking-tight transition-all ${isActive('/services') ? 'text-[#F7931A]' : 'text-white hover:text-[#F7931A]'}`}>Services</Link>
-                <Link href="/experience" onClick={() => setMenuOpen(false)} className={`font-syne text-3xl font-extrabold uppercase tracking-tight transition-all ${isActive('/experience') || pathname.includes('/sipstr') || pathname.includes('/kaps') ? 'text-[#F7931A]' : 'text-white hover:text-[#F7931A]'}`}>Case Studies</Link>
-                <Link href="/about" onClick={() => setMenuOpen(false)} className={`font-syne text-3xl font-extrabold uppercase tracking-tight transition-all ${isActive('/about') ? 'text-[#F7931A]' : 'text-white hover:text-[#F7931A]'}`}>About</Link>
-            </nav>
-            <Link href="/about#contact" onClick={() => setMenuOpen(false)} className="mt-auto bg-gradient-to-r from-[#F7931A] to-[#FFB874] text-[#4b2800] font-mono font-bold px-8 py-4 uppercase text-sm tracking-tighter text-center active:scale-95 transition-all duration-150">
-                Start a Project
-            </Link>
-        </motion.div>
+                    <nav aria-label="Main" className="hidden items-center gap-1 md:flex lg:gap-3">
+                        {links.map((link, i) => (
+                            <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className={`flex min-h-11 items-center px-2.5 pt-1 text-base lg:px-3 underline-offset-8 decoration-[3px] hover:underline ${i === current ? "font-bold underline" : ""}`}>
+                                {link.label}
+                            </Link>
+                        ))}
+                        <Link href="/about#contact" className="btn ml-2 lg:ml-3 !min-h-11 bg-ink !px-5 text-base text-white hover:bg-teal">Start a project</Link>
+                    </nav>
+
+                    <button ref={toggleRef} type="button" className="-mr-2 flex size-12 flex-col items-center justify-center gap-[7px] md:hidden" aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(open => !open)}>
+                        <span className={`h-1 w-7 rounded-full bg-current transition-transform duration-300 ${menuOpen ? "translate-y-[5.5px] rotate-45" : ""}`} />
+                        <span className={`h-1 w-7 rounded-full bg-current transition-transform duration-300 ${menuOpen ? "-translate-y-[5.5px] -rotate-45" : ""}`} />
+                    </button>
+                </div>
+            </header>
+
+            {/* Mobile menu: the pages are stops on a line */}
+            <div id="mobile-menu" inert={!menuOpen} className={`ground-yellow fixed inset-0 z-40 flex flex-col overflow-y-auto transition-[transform,visibility] duration-500 ease-out-expo md:hidden ${menuOpen ? "visible" : "invisible -translate-y-full"}`}>
+                <nav aria-label="Mobile" className="shell flex flex-1 flex-col pt-24 pb-8">
+                    <div className="relative mb-10">
+                        <div className="absolute top-8 bottom-8 left-[11px] w-2.5 bg-ink" aria-hidden="true" />
+                        <ul>
+                        {links.map((link, i) => (
+                            <li key={link.href} className="relative">
+                                <Link href={link.href} onClick={() => setMenuOpen(false)} aria-current={pathname === link.href ? "page" : undefined} className="flex min-h-16 items-center gap-5 text-4xl font-black tracking-[-0.04em]">
+                                    <span className={`size-8 shrink-0 rounded-full border-[6px] border-ink ${i === current ? "bg-orange" : "bg-white"}`} aria-hidden="true" />
+                                    <span className="pt-2">{link.label}</span>
+                                </Link>
+                            </li>
+                        ))}
+                        </ul>
+                    </div>
+                    <Link href="/about#contact" onClick={() => setMenuOpen(false)} className="btn btn-solid mt-auto">Start a project</Link>
+                </nav>
+            </div>
         </>
     );
 };

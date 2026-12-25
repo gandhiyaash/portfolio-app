@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import type { CSSProperties } from "react";
 import { CaseStudyLayout } from "@/components/CaseStudyLayout";
+import { Device } from "@/components/Device";
+import { ExpandableShot } from "@/components/ExpandableShot";
 import { StoreLinks } from "@/components/StoreLinks";
 import { SystemDiagram } from "@/components/SystemDiagram";
+import { sipstr } from "@/lib/shots";
 
 export const metadata: Metadata = {
     title: "Sipstr case study | Yash Gandhi",
@@ -10,48 +13,61 @@ export const metadata: Metadata = {
     alternates: { canonical: "/sipstr" },
 };
 
-const phones = [
-    { src: "/work/sipstr-customer-home.webp", alt: "Customer app home screen with categories and top picks", caption: "Browse" },
-    { src: "/work/sipstr-customer-search.webp", alt: "Search screen listing wine and liquor categories", caption: "Search" },
-    { src: "/work/sipstr-customer-cart.webp", alt: "Shopping cart with item, tax and total", caption: "Cart" },
-    { src: "/work/sipstr-customer-age-check.webp", alt: "Alcohol order notice requiring customers to be 21 with valid ID", caption: "Age check" },
-];
-
-const tablets = [
-    { src: "/work/sipstr-storeops-queue.webp", height: 695, alt: "Store Ops order queue beside one order's details", caption: "Store Ops: the live queue and full order side by side" },
-    { src: "/work/sipstr-storeops-substitute.webp", height: 693, alt: "Store Ops substitution screen showing the new total before charging", caption: "Store Ops: swap an item and see the new total before charging" },
-];
+const phones = [sipstr.home, sipstr.search, sipstr.cart, sipstr.ageCheck];
 
 const Gallery = () => (
-    <div className="space-y-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            {phones.map(shot => (
-                <figure key={shot.src}>
-                    <Image src={shot.src} alt={shot.alt} width={720} height={1600} sizes="(min-width: 768px) 240px, 45vw" className="w-full h-auto rounded-2xl border border-white/15" />
-                    <figcaption className="mt-3 font-body text-sm text-on-surface-variant">{shot.caption}</figcaption>
-                </figure>
-            ))}
+    <section className="ground-orange overflow-clip">
+        <div className="pt-20 pb-16 md:pt-28 md:pb-28">
+            <h2 className="shell type-title">Customer app</h2>
+            {/* On phones the row scrolls sideways; the line shows there is more to come */}
+            <div tabIndex={0} role="region" aria-label="Customer app screens" className="relative mt-12 overflow-x-auto overscroll-x-contain -outline-offset-4 max-md:snap-x max-md:snap-mandatory md:mt-16 md:overflow-visible">
+                <div className="relative w-max md:w-full">
+                    <div className="draw-x absolute top-[53px] left-0 h-2.5 w-full bg-route" aria-hidden="true" />
+                    <ul className="relative mx-auto flex gap-6 px-[clamp(1.25rem,4.5vw,5rem)] pb-20 md:max-w-[100rem] md:gap-[4.5%]">
+                        {phones.map((shot, i) => (
+                            <li key={shot.src} className="relative w-[66vw] shrink-0 snap-center md:w-auto md:shrink md:flex-1">
+                                <p className="type-sub h-9 !leading-9">{shot.caption}</p>
+                                <span className="mt-2 mb-8 block size-7 rounded-full border-[6px] border-ink bg-white" aria-hidden="true" />
+                                <div className="rise-md" style={{ "--rise": `${3 + i * 3}rem` } as CSSProperties}>
+                                    <Device kind="phone" shot={shot} sizes="(min-width: 768px) 21vw, 66vw" className="transition-transform duration-500 ease-out-expo hover:-translate-y-3" />
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+
+            <div className="shell mt-4 md:mt-14">
+                <h2 className="rise type-title mb-10 md:mb-16">Store Ops tablet</h2>
+                <div className="lay-flat"><ExpandableShot kind="tablet" shot={sipstr.queue} sizes="(min-width: 1600px) 1440px, 91vw" /></div>
+                <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-14">
+                    <ExpandableShot kind="tablet" shot={sipstr.substitute} sizes="(min-width: 768px) 45vw, 91vw" />
+                    <ExpandableShot kind="tablet" shot={sipstr.inventory} sizes="(min-width: 768px) 45vw, 91vw" />
+                </div>
+            </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {tablets.map(shot => (
-                <figure key={shot.src}>
-                    <Image src={shot.src} alt={shot.alt} width={1400} height={shot.height} sizes="(min-width: 768px) 500px, 90vw" className="w-full h-auto rounded-xl border border-white/15" />
-                    <figcaption className="mt-3 font-body text-sm text-on-surface-variant">{shot.caption}</figcaption>
-                </figure>
-            ))}
-        </div>
+    </section>
+);
+
+const HeroDevices = () => (
+    <div className="relative mt-12 h-[62vw] md:mt-16 md:h-[34vw] 2xl:h-[36rem]">
+        <Device kind="tablet" shot={sipstr.queue} sizes="(min-width: 768px) 75vw, 130vw" eager className="absolute top-[12%] left-0 w-[135%] md:top-[8%] md:w-[84%]" />
+        <Device kind="phone" shot={sipstr.home} sizes="(min-width: 768px) 24vw, 40vw" eager className="absolute top-0 right-0 w-[40%] md:right-[2%] md:w-[24%]" />
     </div>
 );
 
 export default function SipstrCaseStudy() {
     return (
         <CaseStudyLayout
+            ground="ground-orange"
             title="Sipstr"
             subtitle="An alcohol delivery marketplace connecting customers, stores, drivers and admins. I led engineering and built four of its apps."
             tags={["React Native", "Expo", "React", "Next.js", "TypeScript", "Socket.io", "Redis", "Stripe", "Spring Boot"]}
             role="Lead engineer on frontend and mobile, contributor on the backend"
             links={<StoreLinks />}
+            heroVisual={<HeroDevices />}
             visual={<Gallery />}
+            next={{ title: "KAPS", href: "/kaps" }}
             problem="Alcohol delivery has rules that food delivery doesn't. Customers must be of legal age, stores can only deliver inside certain boundaries, and items often run out after the customer has paid. Customers, stores, drivers and admins all need to see the same order change state as it happens."
             constraints={[
                 "Delivery areas follow drawn boundaries, not a simple radius.",
