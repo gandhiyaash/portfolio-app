@@ -29,9 +29,15 @@ const kapsPoints = [
     "Made admin access follow each person's assigned area.",
 ];
 
+const areas = [
+    { title: "Product engineering", detail: "Complete products, from the screens people use to the systems behind them. I built Sipstr's customer, store and driver apps." },
+    { title: "Backend systems", detail: "APIs, data models and workflows that stay correct when two things happen at once. On KAPS, that means approvals, access control and payment checks." },
+    { title: "Data and automation", detail: "Moving data and removing manual steps: a trade data migration to AWS at Barclays, and office automation at Saint-Gobain INDEC." },
+];
+
 const background = [
-    { place: "Client products", role: "Lead engineer", detail: "Marketplaces, mobile apps and operations portals, from first commit to store release." },
-    { place: "Barclays", role: "Backend / platform engineer", detail: "Data pipelines and reporting for a large financial institution." },
+    { place: "Client products", role: "Consultant", detail: "KAPS, an operations platform, and Sipstr, a delivery marketplace with apps in both stores." },
+    { place: "Barclays", role: "Backend / platform engineer", detail: "Migrating trade data to AWS with Python, S3, Glue and Athena." },
     { place: "Saint-Gobain INDEC", role: "Automation consultant", detail: "Bots across SAP, Excel and Outlook, including invoice processing." },
 ];
 
@@ -78,7 +84,7 @@ export default function Home() {
                             <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-20">
                                 <h3 className="text-[clamp(5rem,14vw,14rem)] leading-[0.8] font-black tracking-[-0.06em]">KAPS</h3>
                                 <div className="max-w-2xl">
-                                    <p className="mb-3 font-bold text-route">Client project</p>
+                                    <p className="mb-3 font-bold text-route">Backend and operations</p>
                                     <p className="type-sub !font-bold">The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services.</p>
                                 </div>
                             </div>
@@ -111,7 +117,7 @@ export default function Home() {
                     <article className="shell grid gap-12 overflow-x-clip pt-24 pb-24 md:pt-36 md:pb-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:items-center lg:gap-20">
                         <div>
                             <h3 className="text-[clamp(5rem,14vw,14rem)] leading-[0.85] font-black tracking-[-0.06em]">Sipstr</h3>
-                            <p className="mt-3 font-bold md:mt-5">Live on the App Store and Google Play</p>
+                            <p className="mt-3 font-bold md:mt-5">A whole product, live on the App Store and Google Play</p>
                             <p className="type-sub mt-6 !font-bold">An alcohol delivery marketplace connecting customers, stores, drivers and admins.</p>
                             <ul className="mt-6">
                                 {sipstrPoints.map(point => <li key={point} className="border-t border-rule py-4 text-muted">{point}</li>)}
@@ -139,6 +145,21 @@ export default function Home() {
                     </article>
                 </section>
 
+                <section className="ground-ink">
+                    <div className="shell py-20 md:py-32">
+                        <h2 className="type-title mb-12 md:mb-20">What I work on</h2>
+                        <div className="grid gap-10 md:grid-cols-3 md:gap-10 lg:gap-16">
+                            {areas.map(area => (
+                                <div key={area.title} className="rise border-t-[6px] border-route pt-6">
+                                    <h3 className="type-sub">{area.title}</h3>
+                                    <p className="mt-4 text-muted">{area.detail}</p>
+                                </div>
+                            ))}
+                        </div>
+                        <p className="mt-12 max-w-2xl md:mt-16">Next, I want to build AI features into products like these.</p>
+                    </div>
+                </section>
+
                 <section className="shell py-24 md:py-36">
                     <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 md:mb-16">
                         <h2 className="type-title">Background</h2>
@@ -159,7 +180,12 @@ export default function Home() {
 
                 <section className="ground-yellow overflow-clip">
                     <div className="shell py-20 md:py-32">
-                        <h2 className="rise type-title mb-14 md:mb-24">How I work</h2>
+                        <h2 className="font-bold">How I work</h2>
+                        <figure className="rise mt-5 mb-14 md:mb-24">
+                            <blockquote className="type-title max-w-[16ch]">“Simplicity is prerequisite for reliability.”</blockquote>
+                            <figcaption className="mt-5 font-bold">Edsger W. Dijkstra, computer scientist</figcaption>
+                            <p className="mt-8 max-w-2xl text-xl leading-normal">I start with the problem, choose the simplest design that solves it, and test the parts that would hurt most if they failed.</p>
+                        </figure>
                         <RouteSteps steps={steps} />
                         <Link href="/services" className="text-link mt-14 md:mt-20">See services</Link>
                     </div>
