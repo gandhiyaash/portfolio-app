@@ -57,10 +57,11 @@ export default function Home() {
                 <section className="ground-teal relative flex flex-col overflow-hidden lg:min-h-[min(23rem+37vw,71rem)]">
                     <div className="shell pt-20 md:pt-28">
                         <h1 className="type-hero type-hero-long relative z-10">
-                            I turn business problems into <br className="hidden lg:block" />
-                            working systems, end to end
+                            Your business shouldn’t run on <br className="hidden lg:block" />
+                            spreadsheets and phone calls
                         </h1>
                         <div className="relative z-10 mt-5 lg:mt-10 lg:mb-14 lg:w-[30%]">
+                            <p className="mb-3 max-w-2xl text-xl leading-snug font-bold lg:text-2xl lg:leading-snug">I turn business problems into working systems, end to end.</p>
                             <p className="max-w-2xl leading-normal lg:text-xl lg:leading-normal">
                                 I&apos;m Yash Gandhi, a full-stack engineer in Bangalore with 5+ years of experience. I work out the requirements, then design and build the web app, mobile app and backend.
                             </p>
