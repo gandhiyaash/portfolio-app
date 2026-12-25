@@ -51,9 +51,9 @@
   --color-primary-fixed: #ffdcbf;
   --color-on-primary-fixed: #2d1600;
 
-  --font-syne: "Syne", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
-  --font-body: "Inter", sans-serif;
+  --font-syne: var(--ff-syne), sans-serif;
+  --font-mono: var(--ff-plex-mono), monospace;
+  --font-body: var(--ff-inter), sans-serif;
 
   --radius-DEFAULT: 0.125rem;
   --radius-lg: 0.25rem;
