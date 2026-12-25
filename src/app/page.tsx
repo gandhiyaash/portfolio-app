@@ -13,7 +13,7 @@ import { kaps, sipstr } from "@/lib/shots";
 
 export const metadata: Metadata = {
     title: "Yash Gandhi | Full-Stack Product Engineer",
-    description: "I turn business problems into working systems, end to end. Full-stack engineer working in React, React Native and Spring Boot, from requirements to release.",
+    description: "I turn business problems into end-to-end working systems. Full-stack engineer working in React, React Native and Spring Boot, from requirements to release.",
     alternates: { canonical: "/" },
 };
 
@@ -61,7 +61,7 @@ export default function Home() {
                             spreadsheets and phone calls
                         </h1>
                         <div className="relative z-10 mt-5 lg:mt-10 lg:mb-14 lg:w-[30%]">
-                            <p className="mb-3 max-w-2xl text-xl leading-snug font-bold lg:text-2xl lg:leading-snug">I turn business problems into working systems, end to end.</p>
+                            <p className="mb-3 max-w-2xl text-xl leading-snug font-bold lg:text-2xl lg:leading-snug">I turn business problems into <span className="whitespace-nowrap">end-to-end</span> working systems.</p>
                             <p className="max-w-2xl leading-normal lg:text-xl lg:leading-normal">
                                 I&apos;m Yash Gandhi, a full-stack engineer in Bangalore with 5+ years of experience. I work out the requirements, then design and build the web app, mobile app and backend.
                             </p>
