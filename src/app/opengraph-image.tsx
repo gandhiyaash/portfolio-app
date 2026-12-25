@@ -19,10 +19,10 @@ export default async function Image() {
                     <img src={`data:image/svg+xml;base64,${logo}`} width={72} height={72} alt="" />
                     Yash Gandhi
                 </div>
-                <div style={{ display: "flex", flexDirection: "column", fontSize: 104, lineHeight: 0.95, letterSpacing: "-0.045em" }}>
-                    <span>I turn business</span>
-                    <span>problems into working</span>
-                    <span>systems, end to end</span>
+                <div style={{ display: "flex", flexDirection: "column", fontSize: 94, lineHeight: 0.95, letterSpacing: "-0.045em" }}>
+                    <span>Your business shouldn’t</span>
+                    <span>run on spreadsheets</span>
+                    <span>and phone calls</span>
                 </div>
                 <div style={{ fontSize: 34, letterSpacing: "-0.02em" }}>React · React Native · Spring Boot</div>
                 <div style={{ position: "absolute", left: 830, top: 542, width: 370, height: 16, background: "#fff" }} />
