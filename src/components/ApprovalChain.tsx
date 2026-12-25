@@ -1,7 +1,7 @@
 const levels = [
     { title: "Branch Head", note: "First review" },
     { title: "City Admin", note: "Second review" },
-    { title: "Super Admin", note: "Final approval, by someone who approved no earlier level" },
+    { title: "State Admin", note: "Final approval, by someone who approved no earlier level" },
 ];
 
 /** The three-level driver KYC review in KAPS. */
