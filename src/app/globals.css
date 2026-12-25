@@ -91,6 +91,11 @@
     line-height: 0.94;
     letter-spacing: -0.045em;
   }
+  /* A full-sentence headline */
+  .type-hero-long {
+    font-size: clamp(2.1rem, 10vw, 4.75rem);
+    line-height: 0.98;
+  }
   .type-title {
     font-size: clamp(2.5rem, 7vw, 7rem);
     line-height: 0.95;
@@ -110,6 +115,10 @@
     .type-hero {
       font-size: clamp(5rem, 8vw, 8rem);
       line-height: 0.9;
+    }
+    .type-hero-long {
+      font-size: clamp(3.9rem, 6.3vw, 6.5rem);
+      line-height: 0.95;
     }
   }
 

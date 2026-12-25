@@ -13,7 +13,7 @@ import { kaps, sipstr } from "@/lib/shots";
 
 export const metadata: Metadata = {
     title: "Yash Gandhi | Full-Stack Product Engineer",
-    description: "I build web and mobile products end to end with React, React Native and Spring Boot. Work includes Sipstr, live on the App Store and Google Play.",
+    description: "I turn business problems into working systems, end to end. Full-stack engineer working in React, React Native and Spring Boot, from requirements to release.",
     alternates: { canonical: "/" },
 };
 
@@ -47,21 +47,21 @@ export default function Home() {
         <>
             <Nav />
             <main id="main">
-                {/* On wide screens the height leaves room for the devices below the headline's first line */}
+                {/* On wide screens the height leaves room for the devices below the headline */}
                 <section className="ground-teal relative flex flex-col overflow-hidden lg:min-h-[min(23rem+37vw,71rem)]">
                     <div className="shell pt-20 md:pt-28">
-                        <h1 className="type-hero relative z-10">
-                            Systems built end to end, <br className="hidden lg:block" />
-                            for web and mobile
+                        <h1 className="type-hero type-hero-long relative z-10">
+                            I turn business problems into <br className="hidden lg:block" />
+                            working systems, end to end
                         </h1>
                         <div className="relative z-10 mt-5 lg:mt-10 lg:mb-14 lg:w-[30%]">
                             <p className="max-w-2xl leading-normal lg:text-xl lg:leading-normal">
-                                I&apos;m Yash, a full-stack engineer with 5+ years of experience. I build with React, React Native and Spring Boot, and take products from first commit to the app stores.
+                                I&apos;m Yash Gandhi, a full-stack engineer in Bangalore with 5+ years of experience. I work out the requirements, then design and build the web app, mobile app and backend.
                             </p>
                             <div className="mt-6 flex flex-wrap gap-2.5 lg:mt-8 lg:gap-3">
-                                <Link href="#work" className="btn btn-solid max-sm:!px-3.5 max-sm:text-base">
-                                    See my work
-                                    <Icon name="arrowDown" />
+                                <Link href="/kaps" className="btn btn-solid whitespace-nowrap max-sm:!px-3.5 max-sm:text-base">
+                                    Read the KAPS case study
+                                    <Icon name="arrowRight" />
                                 </Link>
                                 <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-line max-sm:!px-3.5 max-sm:text-base">Book a 30-min call</a>
                             </div>
