@@ -146,3 +146,16 @@ body {
     radial-gradient(ellipse at 15% 40%, rgba(247, 147, 26, 0.04) 0%, transparent 55%),
     radial-gradient(ellipse at 85% 10%, rgba(247, 147, 26, 0.025) 0%, transparent 50%);
 }
+
+:focus-visible {
+  outline: 2px solid #F7931A;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
