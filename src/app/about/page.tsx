@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "About — Yash Gandhi | Full-Stack Engineer",
-    description: "Full-stack product engineer in Mumbai. Previously at Barclays and Saint-Gobain INDEC, now building client products end to end.",
+    description: "Full-stack product engineer in Bangalore. Previously at Barclays and Saint-Gobain INDEC, now building client products end to end.",
     alternates: { canonical: "/about" },
 };
 
@@ -49,7 +49,7 @@ export default function About() {
                     <div className="shell pt-28 md:pt-36">
                         <h1 className="type-title">About me</h1>
                         <p className="mt-8 max-w-[26ch] text-[clamp(1.625rem,3.3vw,3.25rem)] leading-[1.12] font-bold tracking-[-0.03em] text-pretty md:mt-12 lg:max-w-[34ch]">
-                            I&apos;m a full-stack product engineer in Mumbai with 5+ years of experience building and shipping production systems.
+                            I&apos;m a full-stack product engineer in Bangalore with 5+ years of experience building and shipping production systems.
                         </p>
                     </div>
                     <CareerMap />
