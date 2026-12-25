@@ -24,7 +24,7 @@ export const KapsStage = () => {
     return (
         <>
             {/* On wide screens the width follows the height left under the headline, so the two never overlap */}
-            <div className="stage pointer-events-none md:mx-auto md:w-[88%] lg:absolute lg:right-0 lg:bottom-[9.25rem] lg:w-[min(54vw,max(30rem,calc((100svh-15.5rem-min(14.4vw,14.4rem))*1.5)))] 2xl:right-[2vw]">
+            <div className="stage pointer-events-none md:mx-auto md:w-[88%] lg:absolute lg:right-0 lg:bottom-[9.25rem] lg:w-[min(54vw,max(30rem,calc((100svh-15.5rem-min(12vw,12.4rem))*1.5)))] 2xl:right-[2vw]">
                 <div ref={scene} className="stage-scene stage-scene-portal">
                     <div className="stage-portal">
                         <DeviceFrame kind="browser">
@@ -49,7 +49,10 @@ export const KapsStage = () => {
             <div className="relative lg:mt-auto" role="group" aria-label="Follow a driver application through KAPS">
                 <div className="shell lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] lg:items-start">
                     <div className="relative z-10 mb-4 flex flex-row-reverse items-center justify-end gap-3 lg:mb-0 lg:flex-col lg:items-start lg:gap-0">
-                        <span className="pt-1 font-bold lg:h-[30px] lg:pt-0 lg:text-base lg:leading-8">Follow a driver</span>
+                        <span className="pt-1 font-bold lg:h-[30px] lg:pt-0 lg:text-base lg:leading-8">
+                            <span className="lg:hidden">I wrote the approval engine behind this flow</span>
+                            <span className="hidden lg:inline">Follow a driver</span>
+                        </span>
                         <button type="button" onClick={togglePlay} className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-white hover:text-ink" aria-label={playing ? "Pause the application" : "Play the application"}>
                             <Icon name={playing ? "pause" : "play"} />
                         </button>
@@ -57,7 +60,7 @@ export const KapsStage = () => {
 
                     <div className="relative">
                         <p className="h-8 text-center text-sm leading-8 font-bold md:text-base md:leading-8 lg:text-left lg:pl-[calc(12.5%-3rem)]">
-                            KAPS admin portal, shown with sample data
+                            <span className="hidden lg:inline">I wrote the approval engine behind this flow. </span>KAPS portal, sample data
                         </p>
                         {/* The line runs off both edges of the window */}
                         <div className="absolute top-[49px] -left-[100vw] h-2.5 w-[300vw] bg-route" aria-hidden="true" />

@@ -58,7 +58,7 @@ export const CaseStudyLayout = (props: CaseStudyProps) => (
                 <p className="mt-12 border-t border-rule pt-6 text-base text-muted md:mt-16">{props.tags.join(", ")}</p>
             </section>
 
-            {props.visual}
+            {!props.stories && props.visual}
 
             <section className="shell grid gap-14 py-20 md:py-32 lg:grid-cols-[1.25fr_1fr] lg:gap-24">
                 <div>
@@ -82,7 +82,9 @@ export const CaseStudyLayout = (props: CaseStudyProps) => (
                 </div>
             </section>
 
+            {/* Engineering stories come before the screens */}
             {props.stories}
+            {props.stories && props.visual}
 
             <section className="shell py-20 md:py-32">
                 <h2 className="type-heading mb-10 md:mb-16">What I built, and why</h2>

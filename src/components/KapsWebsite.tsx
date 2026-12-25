@@ -4,7 +4,7 @@ import { ExpandableShot } from "./ExpandableShot";
 
 /** What KAPS offers, shown through its public website. */
 export const KapsWebsite = () => (
-    <section className="shell overflow-x-clip pt-4 pb-24 md:pt-8 md:pb-36">
+    <section className="shell overflow-x-clip pt-12 pb-24 md:pt-20 md:pb-36">
         <div className="grid gap-6 border-t-2 border-fg pt-10 md:pt-14 lg:grid-cols-2 lg:items-end lg:gap-16">
             <h2 className="rise type-title max-w-[11ch]">What KAPS does</h2>
             <p className="max-w-xl text-xl leading-normal text-muted">
