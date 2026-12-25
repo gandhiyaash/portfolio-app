@@ -1,161 +1,455 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/forms";
-@plugin "@tailwindcss/container-queries";
 
 @theme inline {
-  --color-tertiary-fixed-dim: #b9c8de;
-  --color-primary-container: #f7931a;
-  --color-on-tertiary: #233143;
-  --color-tertiary-container: #9dacc1;
-  --color-tertiary: #b9c8de;
-  --color-on-surface-variant: #dbc2ae;
-  --color-on-tertiary-fixed: #0d1c2d;
-  --color-inverse-on-surface: #313030;
-  --color-inverse-surface: #e5e2e1;
-  --color-surface-container: #201f1f;
-  --color-surface-container-highest: #353534;
-  --color-on-error: #690005;
-  --color-on-primary-container: #603500;
-  --color-inverse-primary: #8c4f00;
-  --color-on-secondary-container: #b3b1ff;
-  --color-on-background: #e5e2e1;
-  --color-on-secondary-fixed-variant: #3323cc;
-  --color-on-tertiary-fixed-variant: #39485a;
-  --color-surface-variant: #353534;
-  --color-surface-container-low: #1c1b1b;
-  --color-error: #ffb4ab;
-  --color-on-secondary: #1d00a5;
-  --color-primary: #ffb874;
-  --color-surface-bright: #3a3939;
-  --color-error-container: #93000a;
-  --color-on-surface: #e5e2e1;
-  --color-surface-tint: #ffb874;
-  --color-primary-fixed-dim: #ffb874;
-  --color-secondary-fixed-dim: #c3c0ff;
-  --color-surface-container-high: #2a2a2a;
-  --color-outline-variant: #554335;
-  --color-surface-container-lowest: #0e0e0e;
-  --color-on-primary-fixed-variant: #6b3b00;
-  --color-secondary: #c3c0ff;
-  --color-on-secondary-fixed: #0f0069;
-  --color-background: #131313;
-  --color-on-primary: #4b2800;
-  --color-outline: #a38d7b;
-  --color-surface: #131313;
-  --color-on-tertiary-container: #324052;
-  --color-secondary-fixed: #e2dfff;
-  --color-surface-dim: #131313;
-  --color-secondary-container: #3626ce;
-  --color-tertiary-fixed: #d4e4fa;
-  --color-on-error-container: #ffdad6;
-  --color-primary-fixed: #ffdcbf;
-  --color-on-primary-fixed: #2d1600;
+  --color-ink: #0d1b19;
+  --color-paper: #f2f5f2;
+  --color-orange: #ff5a0a;
+  --color-teal: #00453d;
+  --color-yellow: #ffc22e;
 
-  --font-syne: var(--ff-syne), sans-serif;
-  --font-mono: var(--ff-plex-mono), monospace;
-  --font-body: var(--ff-inter), sans-serif;
+  /* Set by the ground-* classes, so components work on any colour. */
+  --color-ground: var(--ground);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-route: var(--route);
 
-  --radius-DEFAULT: 0.125rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.5rem;
-  --radius-full: 0.75rem;
+  --font-sans: var(--ff-overpass), "Helvetica Neue", Arial, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
-  .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  html {
+    background: #0d1b19;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button, summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-@layer utilities {
-  .perspective-text {
-    transform: perspective(1000px) rotateX(10deg) rotateY(-10deg);
-    text-shadow: 0 0 20px rgba(247, 147, 26, 0.4);
+/* Grounds: each section sits on one flat colour. */
+@layer components {
+  .ground-orange, .ground-paper, .ground-teal, .ground-yellow, .ground-ink {
+    background: var(--ground);
+    color: var(--fg);
   }
-  .canvas-grid {
-    background-image: 
-      linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
+  .ground-orange {
+    --ground: #ff5a0a; --fg: #0d1b19; --muted: #0d1b19; --rule: rgb(13 27 25 / 0.3); --route: #fff;
+    --action: #0d1b19; --action-fg: #fff;
   }
-  .gradient-glow {
-    background: radial-gradient(circle at 50% 50%, rgba(247, 147, 26, 0.08) 0%, transparent 70%);
+  .ground-paper {
+    --ground: #f2f5f2; --fg: #0d1b19; --muted: #43534f; --rule: rgb(13 27 25 / 0.18); --route: #ff5a0a;
+    --action: #0d1b19; --action-fg: #fff;
   }
-  .hero-gradient { 
-    background: radial-gradient(circle at 70% 30%, rgba(247, 147, 26, 0.08) 0%, rgba(10, 10, 10, 0) 70%); 
+  .ground-teal {
+    --ground: #00453d; --fg: #f3faf7; --muted: #bfdad1; --rule: rgb(243 250 247 / 0.25); --route: #ffc22e;
+    --action: #ffc22e; --action-fg: #0d1b19;
   }
-  .tight-tracked { 
-    letter-spacing: -0.04em; 
+  .ground-yellow {
+    --ground: #ffc22e; --fg: #0d1b19; --muted: #0d1b19; --rule: rgb(13 27 25 / 0.28); --route: #0d1b19;
+    --action: #0d1b19; --action-fg: #fff;
   }
-  .glass {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  .ground-ink {
+    --ground: #0d1b19; --fg: #f3faf7; --muted: #b3c4be; --rule: rgb(243 250 247 / 0.2); --route: #ff5a0a;
+    --action: #ff5a0a; --action-fg: #0d1b19;
   }
-  .glass:hover {
-    transform: scale(1.015);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+
+  .shell {
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 5rem);
   }
-  .glass-dark {
-    background: rgba(10, 10, 10, 0.6);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+
+  .type-hero, .type-title, .type-heading, .type-sub {
+    font-weight: 900;
   }
-  .magnetic-glow:hover {
-    box-shadow: 0 0 20px rgba(247, 147, 26, 0.3);
+  .type-hero {
+    font-size: clamp(2.4rem, 12.4vw, 5.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
   }
-  .section-divider {
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(247, 147, 26, 0.2), transparent);
+  .type-title {
+    font-size: clamp(2.5rem, 7vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
   }
-  .grain-overlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9998;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 200px 200px;
+  .type-heading {
+    font-size: clamp(2rem, 4.6vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .type-sub {
+    font-size: clamp(1.375rem, 2vw, 1.875rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  @media (min-width: 64rem) {
+    .type-hero {
+      font-size: clamp(5rem, 8vw, 8rem);
+      line-height: 0.9;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.2rem 1.5rem 0;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: transform 0.25s var(--ease-out-expo), background-color 0.2s, color 0.2s;
+  }
+  .btn svg {
+    margin-top: -0.2rem;
+    transition: transform 0.25s var(--ease-out-expo);
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-solid {
+    background: var(--action);
+    color: var(--action-fg);
+  }
+  .btn-solid:hover {
+    background: color-mix(in srgb, var(--action) 86%, var(--fg));
+  }
+  .ground-orange .btn-solid:hover, .ground-paper .btn-solid:hover, .ground-yellow .btn-solid:hover {
+    background: #00453d;
+  }
+  .btn-line {
+    box-shadow: inset 0 0 0 2px var(--fg);
+  }
+  .btn-line:hover {
+    background: var(--fg);
+    color: var(--ground);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--route);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  .text-link:hover {
+    text-decoration-color: var(--fg);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.85rem 1rem 0.65rem;
+    border: 2px solid #6b7a76;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: #0d1b19;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+  }
+  .field::placeholder {
+    color: #5a6965;
+  }
+  .field:hover {
+    border-color: #0d1b19;
+  }
+  .field:focus-visible {
+    border-color: #0d1b19;
+    outline: 3px solid #ff5a0a;
+    outline-offset: 1px;
+    border-radius: 0.75rem;
   }
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fadeInUp {
-  animation: fadeInUp 0.6s ease-out forwards;
-}
-
-@keyframes loading-anim {
-  0% { left: -40%; }
-  100% { left: 100%; }
-}
-.loading-bar {
-  animation: loading-anim 2s ease-in-out infinite;
-}
-
-body { 
-  background-color: var(--color-background); 
-  color: var(--color-on-background);
-  background-image:
-    radial-gradient(ellipse at 15% 40%, rgba(247, 147, 26, 0.04) 0%, transparent 55%),
-    radial-gradient(ellipse at 85% 10%, rgba(247, 147, 26, 0.025) 0%, transparent 50%);
+/* Physical devices: the stacked shadows give the edge real thickness when tilted. */
+@layer components {
+  .device {
+    background: #0d1b19;
+    box-shadow:
+      -1px 1px 0 #31423e, -2px 2px 0 #2b3b37, -3px 3px 0 #263531, -4px 4px 0 #202e2b, -5px 5px 0 #1a2825,
+      -6px 6px 0 #14211f, -28px 44px 70px -8px rgb(13 27 25 / 0.5);
+  }
+  .screen {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+  }
 }
 
-:focus-visible {
-  outline: 2px solid #F7931A;
-  outline-offset: 3px;
+/* The hero stage: a phone and a tablet that pass one order between them. */
+@layer components {
+  .stage {
+    container-type: inline-size;
+    perspective: 1800px;
+    perspective-origin: 40% 40%;
+  }
+  .stage-scene {
+    position: relative;
+    height: 118cqw;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(8deg - var(--lean-y, 0) * 8deg)) rotateY(calc(-14deg + var(--lean-x, 0) * 12deg)) rotateZ(1.5deg);
+    transition: transform 0.6s ease-out;
+  }
+  .stage-tablet, .stage-phone {
+    position: absolute;
+    transition: transform 1s var(--ease-out-expo);
+  }
+  .stage-tablet {
+    left: -3cqw;
+    bottom: 8cqw;
+    width: 170cqw;
+    transform: translate3d(0, 0, -90px);
+  }
+  .stage-phone {
+    right: 7cqw;
+    bottom: 3cqw;
+    width: 49cqw;
+    transform: translate3d(0, 0, 60px);
+  }
+  .stage-scene[data-holder="tablet"] .stage-tablet {
+    transform: translate3d(5cqw, 0, 90px);
+  }
+  .stage-scene[data-holder="tablet"] .stage-phone {
+    transform: translate3d(2cqw, -9cqw, -120px) rotateY(-8deg);
+  }
+  @media (min-width: 48rem) {
+    .stage-scene {
+      height: 67cqw;
+      transform: rotateX(calc(9deg - var(--lean-y, 0) * 8deg)) rotateY(calc(-17deg + var(--lean-x, 0) * 12deg)) rotateZ(2deg);
+    }
+    .stage-tablet {
+      left: 0;
+      bottom: 3cqw;
+      width: 86cqw;
+    }
+    .stage-phone {
+      right: 5cqw;
+      bottom: 1cqw;
+      width: 28cqw;
+    }
+    .stage-scene[data-holder="tablet"] .stage-tablet {
+      transform: translate3d(7cqw, 0, 110px);
+    }
+    .stage-scene[data-holder="tablet"] .stage-phone {
+      transform: translate3d(3cqw, -5cqw, -150px) rotateY(-8deg);
+    }
+  }
+  .stage-strip {
+    display: flex;
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+}
+
+/* A screenshot that pans and zooms to one region. The clamps keep the image covering its frame. */
+@layer components {
+  .zoom-frame {
+    container-type: size;
+  }
+  .zoom-image {
+    --w: calc(100cqw * var(--s));
+    --h: calc(62.5cqw * var(--s));
+    width: 100cqw;
+    height: auto;
+    max-width: none;
+    transform-origin: 0 0;
+    transform:
+      translate(
+        clamp(100cqw - var(--w), 50cqw - var(--fx) * var(--w), 0cqw),
+        clamp(min(100cqh - var(--h), 50cqh - var(--h) / 2), 50cqh - var(--fy) * var(--h), max(0cqh, 50cqh - var(--h) / 2))
+      )
+      scale(var(--s));
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+}
+
+/* Motion. Everything below moves with transforms only, and text never waits for it to be readable. */
+@keyframes settle {
+  from { transform: rotateX(38deg) rotateY(-34deg) rotateZ(9deg) translate3d(8cqw, 14cqw, 0); }
+}
+@keyframes lay-flat {
+  from { transform: perspective(1600px) rotateX(16deg) translateY(2rem) scale(0.95); }
+}
+@keyframes ride-x {
+  from { transform: translateX(0); }
+  /* The start of the last of four columns, with a 2rem gap */
+  to { transform: translateX(calc(75% + 1.5rem)); }
+}
+@keyframes message {
+  0% { transform: translate(var(--x0), var(--y0)); }
+  35% { transform: translate(var(--xm), var(--y0)); }
+  65% { transform: translate(var(--xm), var(--y1)); }
+  100% { transform: translate(var(--x1), var(--y1)); }
+}
+
+@keyframes rise {
+  from { transform: translateY(var(--rise, 3rem)); }
+}
+@keyframes draw-x {
+  from { transform: scaleX(0); }
+}
+@keyframes draw-y {
+  from { transform: scaleY(0); }
+}
+@keyframes stop-fill {
+  to { background-color: var(--route); }
+}
+/* A sign knocked on its post, settling level */
+@keyframes swing {
+  0% { transform: rotate(var(--swing)); }
+  35% { transform: rotate(calc(var(--swing) * -0.5)); }
+  65% { transform: rotate(calc(var(--swing) * 0.2)); }
+}
+@keyframes pop {
+  from { transform: scale(0); }
+}
+@keyframes wipe-right {
+  from { clip-path: inset(0 100% 0 0); }
+}
+@keyframes wipe-down {
+  from { clip-path: inset(0 0 100% 0); }
+}
+@keyframes logo-draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes nudge {
+  40% { transform: translateX(0.75rem); }
+}
+
+.dimmable {
+  transition: opacity 0.25s;
+}
+.message {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .stage-scene {
+    animation: settle 1.5s var(--ease-out-expo);
+  }
+  /* Hovering the logo redraws its two lines */
+  a:hover .logo-line {
+    stroke-dasharray: 1;
+    animation: logo-draw 0.6s ease-out;
+  }
+  /* The career map draws itself once, on arrival */
+  .map-line {
+    transform-origin: 0 50%;
+    animation: draw-x 0.8s linear backwards;
+  }
+  .map-stop {
+    animation: pop 0.5s var(--ease-out-expo) backwards;
+  }
+  .map-fork {
+    animation: wipe-right 0.5s 0.8s ease-out backwards;
+  }
+  .map-sign {
+    animation: nudge 0.5s 1.2s ease-out;
+  }
+  .map-down {
+    animation: wipe-down 1.1s ease-out backwards;
+  }
+  @media (min-width: 64rem) {
+    .sign {
+      animation: swing 1.1s ease-in-out backwards;
+    }
+  }
+  /* Scroll-driven, so the visitor controls the pace and nothing runs on its own. */
+  @supports (animation-timeline: view()) {
+    .lay-flat {
+      transform-origin: 50% 100%;
+      animation: lay-flat linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .ride-x {
+      animation: ride-x linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 62%;
+    }
+    .rise {
+      animation: rise ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @media (min-width: 48rem) {
+      .rise-md {
+        animation: rise ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+      .draw-x {
+        transform-origin: 0 50%;
+        animation: draw-x linear both;
+        animation-timeline: view();
+        animation-range: cover 0px cover 220px;
+      }
+    }
+    .draw-y {
+      transform-origin: 50% 0;
+      animation: draw-y linear both;
+      animation-timeline: view();
+      /* Fills as it passes a point 40% up the window, so stacked lines draw one after another */
+      animation-range: cover 40vh cover calc(100% - 60vh);
+    }
+    .stop-fill {
+      animation: stop-fill linear both;
+      animation-timeline: view();
+      animation-range: cover 40vh cover calc(40vh + 1.75rem);
+    }
+    .diagram {
+      view-timeline: --diagram;
+    }
+    .message {
+      display: block;
+      animation: message linear both;
+      animation-timeline: --diagram;
+      animation-range: cover 30% cover 68%;
+    }
+    .message-live {
+      animation: message 1.1s ease-in-out infinite;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
 }
