@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import { ClosingCta } from "@/components/ClosingCta";
 import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
+import { KapsStage } from "@/components/KapsStage";
 import { MagnifiedDevice } from "@/components/MagnifiedDevice";
 import { Nav } from "@/components/Nav";
-import { OrderStage } from "@/components/OrderStage";
 import { RouteSteps } from "@/components/RouteSteps";
-import { StoreLinks } from "@/components/StoreLinks";
+import { KapsLinks, StoreLinks } from "@/components/ProjectLinks";
 import { CALENDLY } from "@/lib/links";
 import { kaps, sipstr } from "@/lib/shots";
 
@@ -48,11 +48,11 @@ export default function Home() {
             <Nav />
             <main id="main">
                 {/* On wide screens the height leaves room for the devices below the headline's first line */}
-                <section className="ground-orange relative flex flex-col overflow-hidden lg:min-h-[min(23rem+37vw,71rem)]">
+                <section className="ground-teal relative flex flex-col overflow-hidden lg:min-h-[min(23rem+37vw,71rem)]">
                     <div className="shell pt-20 md:pt-28">
                         <h1 className="type-hero relative z-10">
-                            Web and mobile products, <br className="hidden md:block" />
-                            built end to end
+                            Systems built end to end, <br className="hidden lg:block" />
+                            for web and mobile
                         </h1>
                         <div className="relative z-10 mt-5 lg:mt-10 lg:mb-14 lg:w-[30%]">
                             <p className="max-w-2xl leading-normal lg:text-xl lg:leading-normal">
@@ -67,13 +67,48 @@ export default function Home() {
                             </div>
                         </div>
                     </div>
-                    <OrderStage />
+                    <KapsStage />
                 </section>
 
                 <section id="work" className="scroll-mt-16 md:scroll-mt-20" aria-labelledby="work-heading">
-                    <h2 id="work-heading" className="shell type-sub pt-16 max-lg:pb-4 md:pt-24">Selected work</h2>
+                    <h2 id="work-heading" className="shell type-sub pt-16 pb-10 md:pt-24 md:pb-14">Selected work</h2>
 
-                    <article className="shell grid gap-12 overflow-x-clip pt-10 pb-24 md:pb-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:items-center lg:gap-20">
+                    <article className="ground-teal overflow-clip">
+                        <div className="shell pt-20 pb-20 md:pt-32 md:pb-28">
+                            <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-20">
+                                <h3 className="text-[clamp(5rem,14vw,14rem)] leading-[0.8] font-black tracking-[-0.06em]">KAPS</h3>
+                                <div className="max-w-2xl">
+                                    <p className="mb-3 font-bold text-route">Client project</p>
+                                    <p className="type-sub !font-bold">The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services.</p>
+                                </div>
+                            </div>
+                            <figure className="mt-14 md:mt-20">
+                                <div className="lay-flat max-md:w-[175%] lg:mx-auto lg:w-[86%]">
+                                    <MagnifiedDevice
+                                        kind="browser"
+                                        shot={kaps.coverage}
+                                        sizes="(min-width: 1024px) 78vw, (min-width: 768px) 92vw, 165vw"
+                                        region={{ x: 555, y: 336, width: 545, height: 84 }}
+                                        detailClassName="-bottom-[9%] left-[2%] w-[50%] md:-bottom-[7%] md:left-auto md:-right-[2%] md:w-[52%]"
+                                        detailSizes="(min-width: 768px) 170vw, 330vw"
+                                    />
+                                </div>
+                                <figcaption className="mt-20 text-base text-muted md:mt-14 lg:ml-[7%]">City setup in the admin portal, shown with sample data</figcaption>
+                            </figure>
+                            <ul className="mt-12 grid gap-x-12 md:mt-20 md:grid-cols-3">
+                                {kapsPoints.map(point => <li key={point} className="border-t border-rule py-5">{point}</li>)}
+                            </ul>
+                            <div className="mt-8 flex flex-col items-start gap-4">
+                                <Link href="/kaps" className="btn btn-solid">
+                                    Read the KAPS case study
+                                    <Icon name="arrowRight" />
+                                </Link>
+                                <KapsLinks />
+                            </div>
+                        </div>
+                    </article>
+
+                    <article className="shell grid gap-12 overflow-x-clip pt-24 pb-24 md:pt-36 md:pb-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:items-center lg:gap-20">
                         <div>
                             <h3 className="text-[clamp(5rem,14vw,14rem)] leading-[0.85] font-black tracking-[-0.06em]">Sipstr</h3>
                             <p className="mt-3 font-bold md:mt-5">Live on the App Store and Google Play</p>
@@ -100,38 +135,6 @@ export default function Home() {
                                     detailSizes="(min-width: 640px) 90vw, 180vw"
                                 />
                             </div>
-                        </div>
-                    </article>
-
-                    <article className="ground-teal overflow-clip">
-                        <div className="shell pt-20 pb-20 md:pt-32 md:pb-28">
-                            <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-20">
-                                <h3 className="text-[clamp(5rem,14vw,14rem)] leading-[0.8] font-black tracking-[-0.06em]">KAPS</h3>
-                                <div className="max-w-2xl">
-                                    <p className="mb-3 font-bold text-route">Client project</p>
-                                    <p className="type-sub !font-bold">The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services.</p>
-                                </div>
-                            </div>
-                            <figure className="mt-14 md:mt-20">
-                                <div className="lay-flat max-md:w-[175%] lg:mx-auto lg:w-[86%]">
-                                    <MagnifiedDevice
-                                        kind="browser"
-                                        shot={kaps.review}
-                                        sizes="(min-width: 1024px) 78vw, (min-width: 768px) 92vw, 165vw"
-                                        region={{ x: 280, y: 446, width: 340, height: 76 }}
-                                        detailClassName="-bottom-[9%] left-[2%] w-[50%] md:-bottom-[7%] md:left-auto md:-right-[2%] md:w-[52%]"
-                                        detailSizes="(min-width: 768px) 170vw, 330vw"
-                                    />
-                                </div>
-                                <figcaption className="mt-20 text-base text-muted md:mt-14 lg:ml-[7%]">Driver KYC review in the admin portal, shown with sample data</figcaption>
-                            </figure>
-                            <ul className="mt-12 grid gap-x-12 md:mt-20 md:grid-cols-3">
-                                {kapsPoints.map(point => <li key={point} className="border-t border-rule py-5">{point}</li>)}
-                            </ul>
-                            <Link href="/kaps" className="btn btn-solid mt-8">
-                                Read the KAPS case study
-                                <Icon name="arrowRight" />
-                            </Link>
                         </div>
                     </article>
                 </section>

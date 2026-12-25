@@ -40,7 +40,7 @@ export const Nav = () => {
     }, [menuOpen]);
 
     // At the top the bar takes on the page's own colour; once scrolled it becomes a solid strip.
-    const pageTone = pathname === "/kaps" ? "text-[#f3faf7] [--fg:#f3faf7]" : "text-ink [--fg:#0d1b19]";
+    const pageTone = ["/", "/kaps"].includes(pathname) ? "text-[#f3faf7] [--fg:#f3faf7]" : "text-ink [--fg:#0d1b19]";
     const tone = scrolled && !menuOpen ? "ground-paper shadow-[0_1px_0_rgb(13_27_25/0.15)]" : menuOpen ? "text-ink [--fg:#0d1b19]" : pageTone;
 
     return (

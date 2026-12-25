@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { CaseStudyLayout } from "@/components/CaseStudyLayout";
 import { Device } from "@/components/Device";
 import { ExpandableShot } from "@/components/ExpandableShot";
-import { StoreLinks } from "@/components/StoreLinks";
+import { StoreLinks } from "@/components/ProjectLinks";
 import { SystemDiagram } from "@/components/SystemDiagram";
 import { sipstr } from "@/lib/shots";
 

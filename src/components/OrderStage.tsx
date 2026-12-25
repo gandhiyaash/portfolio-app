@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { sipstr, type Shot } from "@/lib/shots";
+import { useLean, useStagePlayer } from "@/lib/useStage";
 import { DeviceFrame } from "./Device";
 import { Icon } from "./Icon";
 
@@ -17,7 +18,6 @@ const stops = [
 const phoneScreens = [sipstr.home, sipstr.cart, sipstr.ageCheck];
 const tabletScreens = [sipstr.queue, sipstr.substitute];
 const PHONE_STOPS = phoneScreens.length;
-const STOP_MS = 2600;
 
 const Screens = ({ screens, current, sizes }: { screens: Shot[]; current: number; sizes: string }) => (
     <div className="stage-strip" style={{ transform: `translateX(${-100 * current}%)` }}>
@@ -29,63 +29,10 @@ const Screens = ({ screens, current, sizes }: { screens: Shot[]; current: number
 
 /** Follows one Sipstr order from the customer's phone to the store's tablet. Plays once, then waits for the visitor. */
 export const OrderStage = () => {
-    const [stop, setStop] = useState(0);
-    const [playing, setPlaying] = useState(false);
-    const touched = useRef(false);
     const scene = useRef<HTMLDivElement>(null);
+    const { stop, playing, goTo, togglePlay } = useStagePlayer(stops.length);
     const { holder, screen } = stops[stop];
-    const isLast = stop === stops.length - 1;
-
-    useEffect(() => {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const start = setTimeout(() => {
-            if (!touched.current) setPlaying(true);
-        }, 600);
-        return () => clearTimeout(start);
-    }, []);
-
-    // The devices lean towards the mouse, wherever it is in the hero.
-    useEffect(() => {
-        const node = scene.current;
-        const hero = node?.closest("section");
-        if (!node || !hero || !matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
-        const lean = (x: number, y: number) => {
-            node.style.setProperty("--lean-x", x.toFixed(3));
-            node.style.setProperty("--lean-y", y.toFixed(3));
-        };
-        const onMove = (e: PointerEvent) => {
-            const box = hero.getBoundingClientRect();
-            lean((e.clientX - box.left) / box.width - 0.5, (e.clientY - box.top) / box.height - 0.5);
-        };
-        const onLeave = () => lean(0, 0);
-        hero.addEventListener("pointermove", onMove);
-        hero.addEventListener("pointerleave", onLeave);
-        return () => {
-            hero.removeEventListener("pointermove", onMove);
-            hero.removeEventListener("pointerleave", onLeave);
-        };
-    }, []);
-
-    useEffect(() => {
-        if (!playing) return;
-        const next = setTimeout(() => {
-            if (stop < stops.length - 1) setStop(stop + 1);
-            if (stop >= stops.length - 2) setPlaying(false);
-        }, STOP_MS);
-        return () => clearTimeout(next);
-    }, [playing, stop]);
-
-    const goTo = (index: number) => {
-        touched.current = true;
-        setPlaying(false);
-        setStop(index);
-    };
-
-    const togglePlay = () => {
-        touched.current = true;
-        if (!playing && isLast) setStop(0);
-        setPlaying(!playing);
-    };
+    useLean(scene);
 
     return (
         <>

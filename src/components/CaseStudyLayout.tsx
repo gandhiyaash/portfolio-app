@@ -17,6 +17,8 @@ interface CaseStudyProps {
     problem: string;
     constraints: string[];
     architecture: ReactNode;
+    /** Problems told in detail, before the shorter list of decisions. */
+    stories?: ReactNode;
     tradeoffs: { title: string; desc: string }[];
     outcomes: { value: string; label: string }[];
     next: { title: string; href: string };
@@ -79,6 +81,8 @@ export const CaseStudyLayout = (props: CaseStudyProps) => (
                     <div className="mx-auto max-w-6xl">{props.architecture}</div>
                 </div>
             </section>
+
+            {props.stories}
 
             <section className="shell py-20 md:py-32">
                 <h2 className="type-heading mb-10 md:mb-16">What I built, and why</h2>

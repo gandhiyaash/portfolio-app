@@ -20,14 +20,14 @@ export default async function Image() {
                     Yash Gandhi
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", fontSize: 116, lineHeight: 0.92, letterSpacing: "-0.045em" }}>
-                    <span>Web and mobile</span>
-                    <span>products, built</span>
-                    <span>end to end</span>
+                    <span>Systems built</span>
+                    <span>end to end, for</span>
+                    <span>web and mobile</span>
                 </div>
                 <div style={{ fontSize: 34, letterSpacing: "-0.02em" }}>React · React Native · Spring Boot</div>
-                <div style={{ position: "absolute", left: 830, top: 453, width: 370, height: 16, background: "#fff" }} />
-                <div style={{ position: "absolute", left: 800, top: 435, ...stop }} />
-                <div style={{ position: "absolute", left: 1010, top: 435, ...stop }} />
+                <div style={{ position: "absolute", left: 830, top: 542, width: 370, height: 16, background: "#fff" }} />
+                <div style={{ position: "absolute", left: 800, top: 524, ...stop }} />
+                <div style={{ position: "absolute", left: 1010, top: 524, ...stop }} />
             </div>
         ),
         { ...size, fonts: [{ name: "Overpass", data: overpass, weight: 900 }] },
