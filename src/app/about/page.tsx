@@ -31,7 +31,7 @@ const timeline = [
     {
         role: "Backend / Platform Engineer",
         company: "Barclays",
-        description: "Worked in a team migrating trade data from a RainStor database to AWS S3. Co-wrote the Python scripts that sorted trades by business rules, keeping some on-premises and sending the rest to S3 as Parquet files. Used AutoSys to run the jobs, and AWS Glue and Athena to test the migrated data.",
+        description: "Worked in a team migrating trade data from a legacy database to AWS S3. Co-wrote the Python scripts that sorted trades by business rules, keeping some on-premises and sending the rest to S3 as Parquet files. Used a job scheduler to run the jobs, and AWS Glue and Athena to test the migrated data.",
     },
     {
         role: "Robotic Process Automation Consultant",
