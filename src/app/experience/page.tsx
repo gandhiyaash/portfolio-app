@@ -6,12 +6,12 @@ import { Device } from "@/components/Device";
 import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
 import { Nav } from "@/components/Nav";
-import { StoreLinks } from "@/components/StoreLinks";
+import { KapsLinks, StoreLinks } from "@/components/ProjectLinks";
 import { kaps, sipstr } from "@/lib/shots";
 
 export const metadata: Metadata = {
     title: "Case studies | Yash Gandhi",
-    description: "How I built Sipstr, an alcohol delivery marketplace, and the KAPS operations portal.",
+    description: "How I built the KAPS operations portal and Sipstr, an alcohol delivery marketplace.",
     alternates: { canonical: "/experience" },
 };
 
@@ -55,6 +55,19 @@ export default function CaseStudies() {
 
                 <div className="grid lg:grid-cols-2">
                     <Case
+                        ground="ground-teal"
+                        title="KAPS"
+                        status="Client project"
+                        summary="The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services."
+                        tags={["React 19", "TypeScript", "RTK Query", "Java 21", "Spring Boot", "PostgreSQL", "Redis"]}
+                        href="/kaps"
+                        links={<><KapsLinks /><p className="pt-1 text-base text-muted">Shown with sample data</p></>}
+                    >
+                        <div className="relative mt-10 flex-1">
+                            <Device kind="browser" shot={kaps.dashboard} sizes="(min-width: 1024px) 58vw, 130vw" eager className="w-[135%] transition-transform duration-700 ease-out-expo group-hover:-translate-y-4 max-lg:-mb-16 lg:absolute lg:top-0 lg:left-0" />
+                        </div>
+                    </Case>
+                    <Case
                         ground="ground-orange"
                         title="Sipstr"
                         status="Live on the App Store and Google Play"
@@ -67,19 +80,6 @@ export default function CaseStudies() {
                             {[sipstr.home, sipstr.cart, sipstr.ageCheck].map((shot, i) => (
                                 <Device key={shot.src} kind="phone" shot={shot} sizes="(min-width: 1024px) 15vw, 30vw" eager className={`w-[30%] transition-transform duration-700 ease-out-expo group-hover:-translate-y-4 ${["", "-translate-y-10 delay-75 group-hover:!-translate-y-16", "delay-150"][i]}`} />
                             ))}
-                        </div>
-                    </Case>
-                    <Case
-                        ground="ground-teal"
-                        title="KAPS"
-                        status="Client project"
-                        summary="The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services."
-                        tags={["React 19", "TypeScript", "RTK Query", "Java 21", "Spring Boot", "PostgreSQL", "Redis"]}
-                        href="/kaps"
-                        links={<p className="pt-1 text-base text-muted">Shown with sample data</p>}
-                    >
-                        <div className="relative mt-10 flex-1">
-                            <Device kind="browser" shot={kaps.dashboard} sizes="(min-width: 1024px) 58vw, 130vw" eager className="w-[135%] transition-transform duration-700 ease-out-expo group-hover:-translate-y-4 max-lg:-mb-16 lg:absolute lg:top-0 lg:left-0" />
                         </div>
                     </Case>
                 </div>

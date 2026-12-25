@@ -267,6 +267,46 @@
       transform: translate3d(3cqw, -5cqw, -150px) rotateY(-8deg);
     }
   }
+  /* The KAPS version: one browser window with its approval steps enlarged in front */
+  .stage-scene-portal {
+    height: 96cqw;
+  }
+  .stage-portal, .stage-tracker {
+    position: absolute;
+  }
+  .stage-portal {
+    left: -22cqw;
+    bottom: 6cqw;
+    width: 135cqw;
+    transform: translate3d(0, 0, -60px);
+  }
+  .stage-tracker {
+    right: 6cqw;
+    bottom: 4cqw;
+    width: 72cqw;
+    overflow: hidden;
+    border: 5px solid var(--route);
+    border-radius: 0.75rem;
+    box-shadow: 0 30px 50px -12px rgb(13 27 25 / 0.6);
+    transform: translate3d(0, 0, 70px);
+  }
+  @media (min-width: 48rem) {
+    .stage-scene-portal {
+      height: 63cqw;
+    }
+    .stage-portal {
+      left: 4cqw;
+      bottom: 4cqw;
+      width: 90cqw;
+    }
+    .stage-tracker {
+      right: 5cqw;
+      bottom: 1cqw;
+      width: 47cqw;
+      border-width: 8px;
+      border-radius: 1rem;
+    }
+  }
   .stage-strip {
     display: flex;
     transition: transform 0.7s var(--ease-out-expo);

@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { ApprovalChain } from "@/components/ApprovalChain";
 import { CaseStudyLayout } from "@/components/CaseStudyLayout";
 import { Device } from "@/components/Device";
-import { ExpandableShot } from "@/components/ExpandableShot";
+import { KapsWebsite } from "@/components/KapsWebsite";
+import { PortalTour } from "@/components/PortalTour";
+import { KapsLinks } from "@/components/ProjectLinks";
+import { ProblemStories, type Story } from "@/components/ProblemStories";
+import { RoleSwitch } from "@/components/RoleSwitch";
 import { SystemDiagram } from "@/components/SystemDiagram";
 import { type Focus, ZoomStage } from "@/components/ZoomStage";
 import { kaps, SAMPLE_DATA_NOTE } from "@/lib/shots";
@@ -37,13 +41,42 @@ const Gallery = () => (
                 <ZoomStage shot={kaps.review} focuses={reviewFocuses} sizes="(min-width: 1024px) 120vw, 300vw" />
                 <ApprovalChain />
             </div>
-            <div className="mt-24 grid gap-14 md:mt-36 md:grid-cols-2 md:gap-12">
-                <div className="rise [--rise:7rem] md:mt-32"><ExpandableShot kind="browser" shot={kaps.queue} sizes="(min-width: 768px) 45vw, 91vw" note={SAMPLE_DATA_NOTE} /></div>
-                <div className="rise"><ExpandableShot kind="browser" shot={kaps.bookings} sizes="(min-width: 768px) 45vw, 91vw" note={SAMPLE_DATA_NOTE} /></div>
-            </div>
         </div>
     </section>
 );
+
+const stories: Story[] = [
+    {
+        title: "Two reviewers, one decision",
+        problem: "Two admins can open the same driver application and decide on it at the same moment.",
+        solution: "My approval engine locks the application while a decision is saved, and the database accepts only one decision per level.",
+        proof: "In 20 out of 20 simultaneous attempts on a real Postgres database, exactly one decision counted.",
+    },
+    {
+        title: "The winning driver who was told they'd lost",
+        problem: "A driver who won a booking could also be told it was gone. Two parts of the system knew the same driver by different IDs.",
+        solution: "I matched the right ID and changed the order of the steps. The obvious one-line fix would have exposed a second fault behind the first.",
+        proof: "Six tests fail if the fix is removed. The booking itself always went to one driver.",
+    },
+    {
+        title: "Area checks that are hard to forget",
+        problem: "A permission says what an admin may do, and their area says where. It's easy to add an endpoint that checks only the first.",
+        solution: "I built one shared area check, and a test that goes through the endpoints looking for any that don't declare one.",
+        proof: "Tests also send real requests from inside and outside an area to each endpoint that names a check.",
+    },
+    {
+        title: "Payment messages that arrive late or twice",
+        problem: "A payment provider can send the same message again, or send it late, and the result still has to be right.",
+        solution: "On a payment module started by a teammate, I added signature and amount checks before a payment completes, and made repeats safe.",
+        proof: "Database tests replay late and repeated messages, and check that a recharge is credited only once.",
+    },
+    {
+        title: "An activity log too big to open",
+        problem: "Loading a month of admin activity timed out after 52 seconds. One day alone held about 31,000 entries.",
+        solution: "I added paging and filters, and stopped recording driver location updates, which made up 89% of the entries.",
+        proof: "Each request now loads one page of results, however long the date range is.",
+    },
+];
 
 export default function KapsCaseStudy() {
     return (
@@ -53,6 +86,7 @@ export default function KapsCaseStudy() {
             subtitle="The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services across Indian cities."
             tags={["React 19", "TypeScript", "RTK Query", "Java 21", "Spring Boot", "PostgreSQL", "PostGIS", "Redis"]}
             role="Main engineer on the admin portal, contributor on the backend team"
+            links={<KapsLinks />}
             problem="The client needed an operations platform that could grow city by city. Super admins decide which services run where and what customers pay. Regional admins handle daily work, but only within their own area. Prices vary by city, vehicle and time of day, and every driver has to be verified before taking jobs."
             constraints={[
                 "Access has two sides: what an admin may do, and where they may do it.",
@@ -60,7 +94,8 @@ export default function KapsCaseStudy() {
                 "Pricing changes by city, service, vehicle and time of day.",
             ]}
             heroVisual={<HeroPortal />}
-            visual={<Gallery />}
+            visual={<><KapsWebsite /><Gallery /><PortalTour /><RoleSwitch /></>}
+            stories={<ProblemStories title="Problems behind the screens" intro="Five backend problems from this project, what I did about each, and the evidence." stories={stories} />}
             next={{ title: "Sipstr", href: "/sipstr" }}
             architecture={
                 <SystemDiagram
@@ -84,9 +119,9 @@ export default function KapsCaseStudy() {
                 />
             }
             tradeoffs={[
-                { title: "Three-level driver approval", desc: "I wrote the approval engine behind driver KYC and built the review side of the flow; a teammate built partner submission. If two reviewers act at once, only one decision counts." },
-                { title: "Access that follows each admin's area", desc: "Permissions decide what an admin can do, and their assigned area decides where. I applied both across the portal and its APIs, on top of a region hierarchy built by teammates." },
-                { title: "One offer at a time", desc: "I added a per-driver queue in Redis, so a driver sees one booking offer at a time." },
+                { title: "Three-level driver approval", desc: "I wrote the approval engine behind driver KYC and built the review side of the flow; a teammate built partner submission." },
+                { title: "Booking zones drawn on the map", desc: "Admins can draw an area and switch bookings on or off inside it. A zone overrides its PIN codes, and where zones overlap, the smallest one decides. It builds on a region hierarchy made by teammates." },
+                { title: "One offer at a time", desc: "Teammates built the driver matching. I added a per-driver queue in Redis, so a driver sees one booking offer at a time." },
                 { title: "One component kit for the whole portal", desc: "I moved the portal onto shared components and design tokens, so new pages start from the same parts." },
             ]}
             outcomes={[
