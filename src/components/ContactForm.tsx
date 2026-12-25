@@ -17,7 +17,6 @@ export const ContactForm = () => {
         setState("sending");
 
         try {
-            // Replace YOUR_FORM_ID with your Formspree form ID from https://formspree.io
             const res = await fetch("https://formspree.io/f/maqaklwz", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -45,7 +44,7 @@ export const ContactForm = () => {
         return (
             <div className="space-y-10">
                 <div className="flex items-start gap-3 font-mono text-sm text-emerald-400 border border-emerald-400/20 px-4 py-3 bg-emerald-400/5">
-                    <span className="material-symbols-outlined text-base shrink-0 mt-0.5">check_circle</span>
+                    <span className="material-symbols-outlined !text-base shrink-0 mt-0.5">check_circle</span>
                     <span>Message received. I&apos;ll get back to you within 24 hours.</span>
                 </div>
                 <div>
@@ -80,46 +79,49 @@ export const ContactForm = () => {
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-3 border border-[#F7931A]/40 text-[#F7931A] px-6 py-4 font-mono font-bold uppercase tracking-widest hover:bg-[#F7931A]/5 hover:border-[#F7931A] transition-all duration-200 group"
                 >
-                    <span className="material-symbols-outlined text-base">calendar_month</span>
+                    <span className="material-symbols-outlined !text-base">calendar_month</span>
                     Book a Free 30-Min Discovery Call
-                    <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    <span className="material-symbols-outlined !text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
                 </a>
                 <div className="flex items-center gap-4 mt-6">
                     <div className="flex-1 h-px bg-white/10" />
-                    <span className="font-mono text-[10px] text-white/30 uppercase tracking-widest">or send a message below</span>
+                    <span className="font-mono text-[10px] text-white/60 uppercase tracking-widest">or send a message below</span>
                     <div className="flex-1 h-px bg-white/10" />
                 </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label className="font-mono text-[10px] uppercase tracking-widest text-white/50 block mb-2">Your Name</label>
+                    <label htmlFor="contact-name" className="font-body text-sm text-white/80 block mb-2">Your Name</label>
                     <input
                         required
+                        id="contact-name"
                         name="name"
                         value={form.name}
                         onChange={handleChange}
                         placeholder="Jane Smith"
-                        className="w-full bg-surface-container-high border border-white/10 hover:border-emerald-400 hover:shadow-[0_0_14px_rgba(52,211,153,0.35)] focus:border-[#F7931A] outline-none px-4 py-3 font-mono text-sm text-white placeholder-white/20 transition-all duration-200"
+                        className="w-full bg-surface-container-high border border-white/10 hover:border-emerald-400 hover:shadow-[0_0_14px_rgba(52,211,153,0.35)] focus:border-[#F7931A] outline-none px-4 py-3 font-mono text-sm text-white placeholder-white/50 transition-all duration-200"
                     />
                 </div>
                 <div>
-                    <label className="font-mono text-[10px] uppercase tracking-widest text-white/50 block mb-2">Email Address</label>
+                    <label htmlFor="contact-email" className="font-body text-sm text-white/80 block mb-2">Email Address</label>
                     <input
                         required
                         type="email"
+                        id="contact-email"
                         name="email"
                         value={form.email}
                         onChange={handleChange}
                         placeholder="jane@company.com"
-                        className="w-full bg-surface-container-high border border-white/10 hover:border-emerald-400 hover:shadow-[0_0_14px_rgba(52,211,153,0.35)] focus:border-[#F7931A] outline-none px-4 py-3 font-mono text-sm text-white placeholder-white/20 transition-all duration-200"
+                        className="w-full bg-surface-container-high border border-white/10 hover:border-emerald-400 hover:shadow-[0_0_14px_rgba(52,211,153,0.35)] focus:border-[#F7931A] outline-none px-4 py-3 font-mono text-sm text-white placeholder-white/50 transition-all duration-200"
                     />
                 </div>
             </div>
 
             <div>
-                <label className="font-mono text-[10px] uppercase tracking-widest text-white/50 block mb-2">Project Budget</label>
+                <label htmlFor="contact-budget" className="font-body text-sm text-white/80 block mb-2">Project Budget</label>
                 <select
+                    id="contact-budget"
                     name="budget"
                     value={form.budget}
                     onChange={handleChange}
@@ -135,21 +137,22 @@ export const ContactForm = () => {
             </div>
 
             <div>
-                <label className="font-mono text-[10px] uppercase tracking-widest text-white/50 block mb-2">Tell me about your project</label>
+                <label htmlFor="contact-message" className="font-body text-sm text-white/80 block mb-2">Tell me about your project</label>
                 <textarea
                     required
+                    id="contact-message"
                     name="message"
                     value={form.message}
                     onChange={handleChange}
                     rows={5}
                     placeholder="What are you building? What problem are you solving? What's your timeline?"
-                    className="w-full bg-surface-container-high border border-white/10 hover:border-emerald-400 hover:shadow-[0_0_14px_rgba(52,211,153,0.35)] focus:border-[#F7931A] outline-none px-4 py-3 font-mono text-sm text-white placeholder-white/20 transition-all duration-200 resize-none"
+                    className="w-full bg-surface-container-high border border-white/10 hover:border-emerald-400 hover:shadow-[0_0_14px_rgba(52,211,153,0.35)] focus:border-[#F7931A] outline-none px-4 py-3 font-mono text-sm text-white placeholder-white/50 transition-all duration-200 resize-none"
                 />
             </div>
 
             {state === "error" && (
                 <div className="flex items-start gap-3 font-mono text-sm text-red-400 border border-red-400/20 px-4 py-3 bg-red-400/5">
-                    <span className="material-symbols-outlined text-base shrink-0 mt-0.5">error</span>
+                    <span className="material-symbols-outlined !text-base shrink-0 mt-0.5">error</span>
                     <span>Something went wrong. Email me directly at{" "}
                     <a href="mailto:yashbtc@proton.me" className="underline break-all">yashbtc@proton.me</a></span>
                 </div>
@@ -163,7 +166,7 @@ export const ContactForm = () => {
                 {state === "sending" ? (
                     <>Sending...</>
                 ) : (
-                    <>Send Message<span className="material-symbols-outlined text-sm">send</span></>
+                    <>Send Message<span className="material-symbols-outlined !text-sm">send</span></>
                 )}
             </button>
         </form>

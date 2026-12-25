@@ -6,7 +6,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "About — Yash Gandhi | Full-Stack Engineer",
-    description: "Senior Full-Stack Engineer with enterprise experience from Barclays and a track record of ground-up product builds. Available for startup projects.",
+    description: "Full-stack product engineer in Mumbai. Previously at Barclays and Saint-Gobain INDEC, now building client products end to end.",
+    alternates: { canonical: "/about" },
 };
 
 const stack = [
@@ -57,22 +58,22 @@ export default function About() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mb-24"
                 >
-                    <h1 className="font-syne text-5xl md:text-7xl font-extrabold tracking-tighter uppercase text-white mb-8">
+                    <h1 className="font-syne text-[clamp(2.25rem,12vw,3rem)] md:text-7xl font-extrabold tracking-tighter uppercase text-white mb-8">
                         About Me
                     </h1>
                     <div className="max-w-2xl">
                         <div className="space-y-6">
-                            <p className="font-mono text-base text-on-surface-variant leading-relaxed border-l-2 border-[#F7931A] pl-6">
-                                I&apos;m a Senior Full-Stack Engineer who specialises in building the infrastructure that lets startups scale without breaking.
+                            <p className="font-body text-lg text-on-surface-variant leading-relaxed border-l-2 border-[#F7931A] pl-6">
+                                I&apos;m a full-stack product engineer in Mumbai with 5+ years of experience building and shipping production systems.
                             </p>
-                            <p className="font-mono text-sm text-on-surface-variant leading-relaxed">
-                                My background straddles two worlds: enterprise-grade engineering discipline from Barclays, and the scrappy, ship-fast velocity required to build products from zero. That combination means I can architect systems that are both reliable and fast to build.
+                            <p className="font-body text-base text-on-surface-variant leading-relaxed">
+                                I started in automation at Saint-Gobain INDEC, then worked on data pipelines at Barclays, where reliability came first. Since then I&apos;ve led engineering on client products built from zero.
                             </p>
-                            <p className="font-mono text-sm text-on-surface-variant leading-relaxed">
-                                I&apos;ve built 4-sided marketplaces, real-time queue systems, multi-city logistics dashboards, and payment automation pipelines. Each one designed to be maintainable and extensible, not just demo-ready.
+                            <p className="font-body text-base text-on-surface-variant leading-relaxed">
+                                That work includes a four-sided delivery marketplace with apps for customers, stores and drivers, and the operations portal for a multi-city transport platform.
                             </p>
-                            <p className="font-mono text-sm text-on-surface-variant leading-relaxed">
-                                If you&apos;re a founder who needs someone who can own the technical side end-to-end, from architecture decisions to deployment, I&apos;m the right person.
+                            <p className="font-body text-base text-on-surface-variant leading-relaxed">
+                                I have an MS in Computer Science from Stevens Institute of Technology and a BE in Information Technology from the University of Mumbai.
                             </p>
                         </div>
                     </div>
@@ -85,7 +86,7 @@ export default function About() {
                     viewport={{ once: true }}
                     className="mb-24"
                 >
-                    <h2 className="font-syne text-3xl md:text-4xl font-extrabold uppercase text-white mb-12">Experience</h2>
+                    <h2 className="font-syne text-[clamp(1.375rem,7.4vw,1.875rem)] md:text-4xl font-extrabold uppercase text-white mb-12">Experience</h2>
 
                     <div className="space-y-6">
                         {timeline.map((item) => (
@@ -97,7 +98,7 @@ export default function About() {
                                     </div>
                                     {item.year && <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 whitespace-nowrap">{item.year}</span>}
                                 </div>
-                                <p className="font-mono text-sm text-on-surface-variant leading-relaxed">{item.description}</p>
+                                <p className="font-body text-base text-on-surface-variant leading-relaxed">{item.description}</p>
                             </div>
                         ))}
                     </div>
@@ -110,7 +111,7 @@ export default function About() {
                     viewport={{ once: true }}
                     className="mb-24"
                 >
-                    <h2 className="font-syne text-3xl md:text-4xl font-extrabold uppercase text-white mb-12">Tech Stack</h2>
+                    <h2 className="font-syne text-[clamp(1.375rem,7.4vw,1.875rem)] md:text-4xl font-extrabold uppercase text-white mb-12">Tech Stack</h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {stack.map((group) => (
@@ -134,15 +135,9 @@ export default function About() {
                     viewport={{ once: true }}
                     className="scroll-mt-24"
                 >
-                    {/* Marketing Hero Header */}
-                    <div className="text-center py-20 px-6">
-                        <h2 className="font-syne text-[clamp(1.5rem,6.5vw,3rem)] md:text-7xl font-extrabold tight-tracked uppercase leading-[1.05] text-white mb-2">
-                            Got a problem<br />worth solving
-                        </h2>
-                        <h2 className="font-syne text-[clamp(1.5rem,6.5vw,3rem)] md:text-7xl font-extrabold tight-tracked uppercase leading-[1.05] text-[#F7931A] mb-8">
-                            or something<br />that&apos;s already breaking?
-                        </h2>
-                        <p className="font-mono text-sm md:text-base text-on-surface-variant max-w-lg mx-auto mb-6 leading-relaxed">
+                    <div className="mb-10">
+                        <h2 className="font-syne text-[clamp(1.375rem,7.4vw,1.875rem)] md:text-4xl font-extrabold uppercase text-white mb-4">Start a project</h2>
+                        <p className="font-body text-lg text-on-surface-variant max-w-lg leading-relaxed">
                             Tell me what you&apos;re building and where it&apos;s breaking. I&apos;ll tell you exactly how I can help.
                         </p>
                     </div>

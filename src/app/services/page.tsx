@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Services — Yash Gandhi | Full-Stack Engineer",
+    alternates: { canonical: "/services" },
     description: "MVP development, dashboards, web & mobile apps, real-time systems, and fractional CTO. Enterprise-grade reliability at startup speed.",
 };
 
@@ -12,8 +13,8 @@ const services = [
     {
         icon: "rocket_launch",
         title: "MVP Development",
-        description: "From idea → production-ready in 6–12 weeks. Built to scale from day one, not something you'll need to rebuild in 3 months.",
-        items: ["Scoping & architecture planning", "React / Next.js frontend", "Node.js backend & APIs", "AWS deployment & CI/CD"],
+        description: "From idea to production-ready in 6–12 weeks. Built to scale from day one, not something you'll need to rebuild in 3 months.",
+        items: ["Scoping & architecture planning", "React / Next.js frontend", "Spring Boot or Node.js backend", "AWS deployment & CI/CD"],
         tag: "6–12 WEEKS"
     },
     {
@@ -26,7 +27,7 @@ const services = [
     {
         icon: "developer_board",
         title: "Web & Mobile Apps (React + React Native)",
-        description: "Fast, responsive, and cross-platform. Web apps and native mobile experiences built on the same codebase. Clean code, real Core Web Vitals scores, and a codebase your team can maintain.",
+        description: "Responsive web apps, and iOS and Android apps from one React Native codebase. Built so your team can maintain them.",
         items: ["React / Next.js development", "React Native (Expo)", "Cross-platform mobile apps", "TypeScript & modern stack", "Performance optimisation", "SEO & Core Web Vitals"],
         tag: "FLEXIBLE"
     },
@@ -40,7 +41,7 @@ const services = [
     {
         icon: "build_circle",
         title: "Fixing Existing Products",
-        description: "Most clients come to me when things are already breaking. Slow load times. Broken features. Growing tech debt. I get up to speed fast and fix what's blocking your growth.",
+        description: "Slow load times, broken features, growing tech debt. I get up to speed fast and fix what's blocking your growth.",
         items: ["Performance audit & fixes", "Bug fixing & refactoring", "Scalability improvements", "Code quality uplift"],
         tag: "FLEXIBLE"
     },
@@ -66,15 +67,15 @@ export default function Services() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mb-20"
                 >
-                    <h1 className="font-syne text-5xl md:text-7xl font-extrabold tracking-tighter uppercase text-white mb-6">
+                    <h1 className="font-syne text-[clamp(2rem,6vw,4.5rem)] font-extrabold tracking-tighter leading-[1.1] uppercase text-white mb-6">
                         What I Can Help<br className="hidden md:block" /> You With
                     </h1>
-                    <p className="font-mono text-sm text-on-surface-variant max-w-xl leading-relaxed">
+                    <p className="font-body text-base text-on-surface-variant max-w-xl leading-relaxed">
                         End-to-end engineering for startups and scale-ups. From idea to production-ready, or fixing what&apos;s already breaking.
                     </p>
                 </motion.header>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {services.map((service, i) => (
                         <motion.div
                             key={service.title}
@@ -85,16 +86,16 @@ export default function Services() {
                             className="glass p-8 flex flex-col gap-6 hover:border-[#22C55E]/40 hover:shadow-[0_8px_40px_rgba(34,197,94,0.1)] transition-all duration-300 group"
                         >
                             <div className="flex items-start justify-between">
-                                <span className="material-symbols-outlined text-[#F7931A] text-3xl">{service.icon}</span>
-                                <span className="font-mono text-[9px] tracking-widest text-white/40 border border-white/10 px-2 py-1 uppercase">{service.tag}</span>
+                                <span className="material-symbols-outlined text-[#F7931A] !text-3xl">{service.icon}</span>
+                                <span className="font-mono text-[10px] tracking-widest text-white/65 border border-white/10 px-2 py-1 uppercase">{service.tag}</span>
                             </div>
                             <div>
-                                <h3 className="font-syne text-2xl font-bold uppercase text-white mb-3">{service.title}</h3>
-                                <p className="font-mono text-sm text-on-surface-variant leading-relaxed">{service.description}</p>
+                                <h3 className="font-syne text-xl xl:text-2xl font-bold uppercase text-white mb-3">{service.title}</h3>
+                                <p className="font-body text-base text-on-surface-variant leading-relaxed">{service.description}</p>
                             </div>
                             <ul className="space-y-2 mt-auto">
                                 {service.items.map(item => (
-                                    <li key={item} className="font-mono text-[11px] text-white/60 flex items-center gap-2">
+                                    <li key={item} className="font-body text-sm text-white/75 flex items-center gap-2">
                                         <span className="w-1 h-1 rounded-full bg-[#F7931A] flex-shrink-0"></span>
                                         {item}
                                     </li>
@@ -110,7 +111,7 @@ export default function Services() {
                     viewport={{ once: true }}
                     className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 glass p-6"
                 >
-                    <p className="font-mono text-sm text-on-surface-variant">
+                    <p className="font-body text-base text-on-surface-variant">
                         Not sure what you need? <span className="text-white">Let&apos;s talk through your project</span>. No commitment, 30 minutes.
                     </p>
                     <a
@@ -120,7 +121,7 @@ export default function Services() {
                         className="font-mono text-xs font-bold uppercase tracking-widest text-[#F7931A] border border-[#F7931A]/30 px-6 py-3 hover:bg-[#F7931A]/10 transition-all duration-200 whitespace-nowrap flex items-center gap-2"
                     >
                         Book a Discovery Call
-                        <span className="material-symbols-outlined text-sm">calendar_month</span>
+                        <span className="material-symbols-outlined !text-sm">calendar_month</span>
                     </a>
                 </motion.div>
             </main>

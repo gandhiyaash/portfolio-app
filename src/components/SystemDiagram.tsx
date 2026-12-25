@@ -1,6 +1,3 @@
-"use client";
-import { motion } from "framer-motion";
-
 interface Node {
     id: string;
     label: string;
@@ -13,52 +10,37 @@ interface Edge {
     target: string;
 }
 
-export const SystemDiagram = ({ nodes, edges }: { nodes: Node[], edges: Edge[] }) => {
+const W = 190;
+const H = 60;
+
+export const SystemDiagram = ({ nodes, edges }: { nodes: Node[]; edges: Edge[] }) => {
+    const columns = [...new Set(nodes.map(n => n.x))].sort((a, b) => a - b).map(x => nodes.filter(n => n.x === x));
     return (
-        <div className="w-full h-64 md:h-96 relative bg-surface-container-low border border-outline-variant/20 overflow-hidden flex items-center justify-center rounded">
-            <div className="absolute inset-0 canvas-grid opacity-30"></div>
-            <svg className="w-full h-full relative z-10" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
-                {/* Draw Edges */}
-                {edges.map((edge, i) => {
-                    const sourceNode = nodes.find(n => n.id === edge.source);
-                    const targetNode = nodes.find(n => n.id === edge.target);
-                    if (!sourceNode || !targetNode) return null;
-                    return (
-                        <g key={`edge-${i}`}>
-                            <path 
-                                d={`M ${sourceNode.x} ${sourceNode.y} L ${targetNode.x} ${targetNode.y}`}
-                                stroke="rgba(255,255,255,0.15)"
-                                strokeWidth="2"
-                                strokeDasharray="4 4"
-                                fill="none"
-                            />
-                            {/* Animated dot along the path */}
-                            <motion.circle
-                                r="4"
-                                fill="#F7931A"
-                                initial={{ cx: sourceNode.x, cy: sourceNode.y }}
-                                animate={{ cx: targetNode.x, cy: targetNode.y }}
-                                transition={{ duration: 2, repeat: Infinity, ease: "linear", delay: i * 0.5 }}
-                                style={{ filter: "drop-shadow(0 0 8px #F7931A)" }}
-                            />
-                        </g>
-                    );
+        <div className="bg-surface-container-low border border-white/10 rounded-xl p-6">
+            {/* Phones: stacked layers, because the SVG text would be too small to read */}
+            <div className="md:hidden">
+                {columns.map((column, i) => (
+                    <div key={column[0].x}>
+                        {i > 0 && <div className="text-center text-[#F7931A] py-2" aria-hidden="true">↕</div>}
+                        <ul className="grid grid-cols-1 gap-2">
+                            {column.map(node => (
+                                <li key={node.id} className="border border-outline-variant bg-surface-container px-3 py-3 text-center font-mono text-sm text-white">{node.label}</li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+            <svg className="hidden md:block w-full h-auto" viewBox="0 0 800 400" role="img" aria-label={`System diagram: ${columns.map(c => c.map(n => n.label).join(", ")).join("; connected to ")}`}>
+                {edges.map(edge => {
+                    const source = nodes.find(n => n.id === edge.source);
+                    const target = nodes.find(n => n.id === edge.target);
+                    if (!source || !target) return null;
+                    return <line key={`${edge.source}-${edge.target}`} x1={source.x} y1={source.y} x2={target.x} y2={target.y} stroke="#F7931A" strokeOpacity="0.55" strokeWidth="1.5" />;
                 })}
-                {/* Draw Nodes */}
                 {nodes.map(node => (
                     <g key={node.id} transform={`translate(${node.x}, ${node.y})`}>
-                        <rect x="-70" y="-35" width="140" height="70" rx="4" fill="#1c1b1b" stroke="#554335" strokeWidth="1" />
-                        <text x="0" y="5" textAnchor="middle" fill="#e5e2e1" className="font-mono text-sm uppercase" dominantBaseline="middle">
-                            {node.label}
-                        </text>
-                        {/* Glow effect on hover */}
-                        <motion.rect 
-                            x="-70" y="-35" width="140" height="70" rx="4"
-                            fill="none" stroke="#F7931A" strokeWidth="2"
-                            initial={{ opacity: 0 }}
-                            whileHover={{ opacity: 1, scale: 1.05 }}
-                            className="cursor-pointer"
-                        />
+                        <rect x={-W / 2} y={-H / 2} width={W} height={H} rx="4" fill="#201f1f" stroke="#a38d7b" strokeOpacity="0.6" />
+                        <text textAnchor="middle" dominantBaseline="central" fill="#e5e2e1" fontSize="15" className="font-mono">{node.label}</text>
                     </g>
                 ))}
             </svg>
