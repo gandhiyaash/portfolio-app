@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const stack = [
     { category: "Frontend", items: ["React 19", "Next.js", "TypeScript", "Redux Toolkit", "Zustand", "React Query / RTK Query", "Tailwind CSS", "MUI", "shadcn/ui"] },
     { category: "Mobile", items: ["React Native", "Expo"] },
-    { category: "Backend", items: ["Java 21 / Spring Boot", "Node.js", "Socket.io", "REST APIs", "WebSockets"] },
+    { category: "Backend", items: ["Java 21 / Spring Boot", "Node.js", "REST APIs", "WebSockets"] },
     { category: "Data", items: ["PostgreSQL", "PostGIS", "Redis", "Supabase"] },
     { category: "Infrastructure", items: ["AWS", "Docker", "CI/CD", "Vercel"] },
     { category: "Payments & Integrations", items: ["Stripe", "Firebase", "Google Maps", "Razorpay"] },
@@ -26,17 +26,17 @@ const timeline = [
     {
         role: "Lead Engineer",
         company: "Client Work",
-        description: "Led engineering on client platforms in on-demand delivery and logistics. Sipstr: built four production apps (customer, in-store tablet, driver, marketing site) and major vendor/admin portal features for a real-time, 4-sided alcohol delivery marketplace. KAPS Admin: designed and built the operations admin portal (30+ modules) for a multi-city on-demand platform.",
+        description: "Led engineering on client platforms in on-demand delivery and logistics. Sipstr: built four production apps (customer, in-store tablet, driver, marketing site) and major vendor/admin portal features for a four-sided alcohol delivery marketplace. KAPS Admin: designed and built the operations admin portal (30+ modules) for a multi-city on-demand platform.",
     },
     {
         role: "Backend / Platform Engineer",
         company: "Barclays",
-        description: "Owned and contributed to data pipeline and reporting systems in a large-scale financial environment. Improved pipeline throughput and reliability by 30-50% through query optimisation, infrastructure improvements and more resilient service design. Built Dockerised services with automated CI/CD under strict security, compliance and distributed-systems standards.",
+        description: "Owned and contributed to data pipeline and reporting systems in a large-scale financial environment. Improved pipeline throughput and reliability through query optimisation, infrastructure improvements and more resilient service design. Built Dockerised services with automated CI/CD under strict security, compliance and distributed-systems standards.",
     },
     {
         role: "Robotic Process Automation Consultant",
         company: "Saint-Gobain INDEC",
-        description: "Built bots across Web, SAP, Excel and Outlook automation, with a 50% improvement in process agility and a 40% throughput gain on invoice processing. Migrated automation workflows from Automation Anywhere v10 to v11 across production bots.",
+        description: "Built bots across Web, SAP, Excel and Outlook automation, including invoice processing. Migrated automation workflows from Automation Anywhere v10 to v11 across production bots.",
     },
 ];
 

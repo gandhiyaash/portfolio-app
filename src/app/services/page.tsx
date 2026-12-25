@@ -8,7 +8,7 @@ import type { CSSProperties } from "react";
 export const metadata: Metadata = {
     title: "Services — Yash Gandhi | Full-Stack Engineer",
     alternates: { canonical: "/services" },
-    description: "MVP development, dashboards, web & mobile apps, real-time systems, and fractional CTO. Enterprise-grade reliability at startup speed.",
+    description: "MVP development, dashboards, web & mobile apps, real-time systems and technical leadership for startups and growing teams.",
 };
 
 const services = [
@@ -40,8 +40,8 @@ const services = [
         id: "real-time",
         title: "Real-Time Systems",
         sign: "Real-Time Systems",
-        description: "WebSocket queues, live feeds, real-time notifications. Built for traffic spikes, load-tested before launch, not just in local dev.",
-        items: ["WebSocket & Socket.io", "Redis pub/sub & queues", "Scalable event-driven design", "Load-tested before launch"],
+        description: "Live feeds, notifications and queues, with retries and failures planned for from the start.",
+        items: ["WebSockets", "Redis queues", "Event-driven design", "Retry & failure handling"],
         tag: "Speciality"
     },
     {
@@ -53,9 +53,9 @@ const services = [
         tag: "Flexible"
     },
     {
-        id: "fractional-cto",
-        title: "Fractional CTO / Tech Lead",
-        sign: "Fractional CTO / Tech Lead",
+        id: "technical-lead",
+        title: "Technical Lead",
+        sign: "Technical Lead",
         description: "Senior technical ownership without the full-time cost. Architecture decisions, code reviews, and a clear path forward.",
         items: ["Architecture & stack decisions", "Engineering team mentorship", "Vendor & tech evaluation", "Monthly retainer available"],
         tag: "Ongoing"

@@ -72,7 +72,7 @@ export default function CaseStudies() {
                         title="Sipstr"
                         status="Live on the App Store and Google Play"
                         summary="An alcohol delivery marketplace connecting customers, stores, drivers and admins."
-                        tags={["React Native", "Expo", "Next.js", "Socket.io", "Redis", "Stripe", "Spring Boot"]}
+                        tags={["React Native", "Expo", "Next.js", "Spring Boot", "PostgreSQL", "Firebase", "Stripe"]}
                         href="/sipstr"
                         links={<StoreLinks />}
                     >
