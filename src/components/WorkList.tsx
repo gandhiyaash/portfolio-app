@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ReactNode } from "react";
-import { ApprovalChain } from "./ApprovalChain";
+import { KapsShot } from "./KapsShots";
 import { ProductShots } from "./ProductShots";
 import { StoreLinks } from "./StoreLinks";
 
@@ -69,7 +69,7 @@ export const WorkList = () => (
             ]}
             tags={["React 19", "TypeScript", "RTK Query", "Java 21", "Spring Boot", "PostgreSQL", "Redis"]}
             href="/kaps"
-            visual={<ApprovalChain />}
+            visual={<KapsShot shot="review" caption="Driver KYC review in the admin portal, shown with sample data" />}
         />
     </div>
 );

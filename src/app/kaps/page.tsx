@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ApprovalChain } from "@/components/ApprovalChain";
 import { CaseStudyLayout } from "@/components/CaseStudyLayout";
+import { KapsGallery } from "@/components/KapsShots";
 import { SystemDiagram } from "@/components/SystemDiagram";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export default function KapsCaseStudy() {
                 "Driver approval passes through three levels, and documents can change mid-review.",
                 "Pricing changes by city, service, vehicle and time of day.",
             ]}
-            visual={<ApprovalChain />}
+            visual={<div className="space-y-16"><KapsGallery /><ApprovalChain /></div>}
             architecture={
                 <SystemDiagram
                     nodes={[
