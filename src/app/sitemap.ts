@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/links";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return ["", "/experience", "/sipstr", "/kaps", "/services", "/about"].map(path => ({
-        url: `https://buildwithyash.vercel.app${path}`,
+        url: `${SITE_URL}${path}`,
     }));
 }

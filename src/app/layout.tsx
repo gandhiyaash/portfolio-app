@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_URL } from "@/lib/links";
 
 // Bundled from npm so builds don't depend on downloading fonts from Google.
 const overpass = localFont({
@@ -14,7 +15,7 @@ const overpass = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://buildwithyash.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Yash Gandhi | Full-Stack Product Engineer",
   description: "I build web and mobile products end to end with React, React Native and Spring Boot.",
   authors: [{ name: "Yash Gandhi" }],
