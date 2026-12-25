@@ -31,8 +31,8 @@ const kapsPoints = [
 
 const background = [
     { place: "Client products", role: "Lead engineer", detail: "Marketplaces, mobile apps and operations portals, from first commit to store release." },
-    { place: "Barclays", role: "Backend / platform engineer", detail: "Data pipelines and reporting. Improved throughput and reliability by 30–50%." },
-    { place: "Saint-Gobain INDEC", role: "Automation consultant", detail: "Bots across SAP, Excel and Outlook. 40% higher invoice-processing throughput." },
+    { place: "Barclays", role: "Backend / platform engineer", detail: "Data pipelines and reporting for a large financial institution." },
+    { place: "Saint-Gobain INDEC", role: "Automation consultant", detail: "Bots across SAP, Excel and Outlook, including invoice processing." },
 ];
 
 const steps = [
@@ -161,7 +161,7 @@ export default function Home() {
                     <div className="shell py-20 md:py-32">
                         <h2 className="rise type-title mb-14 md:mb-24">How I work</h2>
                         <RouteSteps steps={steps} />
-                        <Link href="/services" className="text-link mt-14 md:mt-20">See services, including fractional CTO</Link>
+                        <Link href="/services" className="text-link mt-14 md:mt-20">See services</Link>
                     </div>
                 </section>
 
