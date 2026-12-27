@@ -1,9 +1,7 @@
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { ContactForm } from "@/components/ContactForm";
 import { CareerMap } from "@/components/CareerMap";
-import { Icon } from "@/components/Icon";
-import { CALENDLY, EMAIL } from "@/lib/links";
+import { ClosingCta } from "@/components/ClosingCta";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -97,26 +95,7 @@ export default function About() {
                     </dl>
                 </section>
 
-                <section id="contact" className="ground-orange scroll-mt-16">
-                    <div className="shell grid gap-12 py-20 md:py-32 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-                        <div>
-                            <h2 className="type-title">Start a project</h2>
-                            <p className="mt-7 max-w-lg text-xl leading-normal">
-                                Tell me what you&apos;re building and where it&apos;s breaking. I&apos;ll tell you exactly how I can help.
-                            </p>
-                            <div className="mt-8 flex flex-col items-start gap-4">
-                                <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn btn-solid max-sm:!px-4 max-sm:text-base">
-                                    Book a free 30-min discovery call
-                                    <Icon name="calendar" />
-                                </a>
-                                <a href={`mailto:${EMAIL}`} className="text-link">{EMAIL}</a>
-                            </div>
-                        </div>
-                        <div id="contact-form" className="ground-paper scroll-mt-24 rounded-3xl p-5 sm:p-8 md:p-11">
-                            <ContactForm />
-                        </div>
-                    </div>
-                </section>
+                <ClosingCta />
             </main>
             <Footer />
         </>

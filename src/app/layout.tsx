@@ -16,8 +16,8 @@ const overpass = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Yash Gandhi | Full-Stack Product Engineer",
-  description: "I build web and mobile products end to end with React, React Native and Spring Boot.",
+  title: "Yash Gandhi | Product Engineer, Backend Systems",
+  description: "Product engineer specialising in backend systems. I build web and mobile products and the systems behind them.",
   authors: [{ name: "Yash Gandhi" }],
   openGraph: { siteName: "Yash Gandhi", type: "website" },
   twitter: { card: "summary_large_image", creator: "@__yashgandhi__" },
