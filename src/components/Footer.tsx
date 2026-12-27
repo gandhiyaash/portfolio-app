@@ -1,10 +1,10 @@
-import { EMAIL } from "@/lib/links";
+import { EMAIL, GITHUB, LINKEDIN } from "@/lib/links";
 import { Logo } from "./Logo";
 
 const links = [
     { label: "Email", href: `mailto:${EMAIL}` },
-    { label: "LinkedIn", href: "https://linkedin.com/in/gandhiyash24" },
-    { label: "GitHub", href: "https://github.com/gandhiyaash" },
+    { label: "LinkedIn", href: LINKEDIN },
+    { label: "GitHub", href: GITHUB },
     { label: "X", href: "https://x.com/__yashgandhi__" },
 ];
 

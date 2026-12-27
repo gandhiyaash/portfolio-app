@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Yash Gandhi, full-stack product engineer";
+export const alt = "Yash Gandhi, product engineer specialising in backend systems";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -20,11 +20,11 @@ export default async function Image() {
                     Yash Gandhi
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", fontSize: 94, lineHeight: 0.95, letterSpacing: "-0.045em" }}>
-                    <span>Your business shouldn’t</span>
-                    <span>run on spreadsheets</span>
-                    <span>and phone calls</span>
+                    <span>Product Engineer</span>
+                    <span>specialising in</span>
+                    <span>Backend Systems</span>
                 </div>
-                <div style={{ fontSize: 34, letterSpacing: "-0.02em" }}>React · React Native · Spring Boot</div>
+                <div style={{ fontSize: 34, letterSpacing: "-0.02em" }}>Java · Spring Boot · PostgreSQL · React</div>
                 <div style={{ position: "absolute", left: 830, top: 542, width: 370, height: 16, background: "#fff" }} />
                 <div style={{ position: "absolute", left: 800, top: 524, ...stop }} />
                 <div style={{ position: "absolute", left: 1010, top: 524, ...stop }} />
