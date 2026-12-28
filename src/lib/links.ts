@@ -11,4 +11,4 @@ export const CONTACT_PROJECT = "/contact?for=project";
  * Path of the approved resume, for example "/yash-gandhi-resume.pdf" for a file in /public.
  * The download links stay hidden while this is null.
  */
-export const RESUME: string | null = null;
+export const RESUME: string | null = "/yash-gandhi-resume.pdf";
