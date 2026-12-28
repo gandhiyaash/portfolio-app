@@ -72,9 +72,9 @@ const stories: Story[] = [
     },
     {
         title: "An activity log too big to open",
-        problem: "Loading a month of admin activity timed out after 52 seconds. One day alone held about 31,000 entries.",
+        problem: "On the development server, loading a month of admin activity timed out after 52 seconds. One day alone held about 31,000 entries.",
         solution: "I added paging and filters, and stopped recording driver location updates, which made up 89% of the entries.",
-        proof: "Each request now loads one page of results, however long the date range is.",
+        proof: "Each request now loads one page of results, however long the date range is. I haven't timed it again, so I don't claim a speed-up figure.",
     },
 ];
 
@@ -121,7 +121,7 @@ export default function KapsCaseStudy() {
             tradeoffs={[
                 { title: "Three-level driver approval", desc: "I wrote the approval engine behind driver KYC and built the review side of the flow; a teammate built partner submission." },
                 { title: "Booking zones drawn on the map", desc: "Admins can draw an area and switch bookings on or off inside it. A zone overrides its PIN codes, and where zones overlap, the smallest one decides. It builds on a region hierarchy made by teammates." },
-                { title: "One offer at a time", desc: "Teammates built the driver matching. I added a per-driver queue in Redis, so a driver sees one booking offer at a time." },
+                { title: "One offer at a time", desc: "Teammates built the driver matching. I added a per-driver queue in Redis, so a driver sees one booking offer at a time. Its tests use a mocked Redis; it hasn't been tested against a real one." },
                 { title: "One component kit for the whole portal", desc: "I moved the portal onto shared components and design tokens, so new pages start from the same parts." },
             ]}
             outcomes={[

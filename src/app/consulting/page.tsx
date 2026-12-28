@@ -6,9 +6,9 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 
 export const metadata: Metadata = {
-    title: "Services — Yash Gandhi | Full-Stack Engineer",
-    alternates: { canonical: "/services" },
-    description: "MVP development, dashboards, web & mobile apps, real-time systems and technical leadership for startups and growing teams.",
+    title: "Consulting | Yash Gandhi",
+    alternates: { canonical: "/consulting" },
+    description: "Consulting from a product engineer specialising in backend systems: new products, internal tools, web and mobile apps, and fixes to existing software.",
 };
 
 const services = [
@@ -16,49 +16,49 @@ const services = [
         id: "mvp",
         title: "MVP Development",
         sign: "MVP Development",
-        description: "From idea to production-ready in 6–\u206012 weeks. Built to scale from day one, not something you'll need to rebuild in 3 months.",
-        items: ["Scoping & architecture planning", "React / Next.js frontend", "Spring Boot or Node.js backend", "AWS deployment & CI/CD"],
-        tag: "6–12 weeks"
+        description: "A first version, from scope to release. We agree what it has to do, and a timeline that fits, before I start building.",
+        items: ["Scoping & architecture planning", "React / Next.js frontend", "Spring Boot backend", "Release & handover"],
+        tag: "Example: Sipstr's four apps"
     },
     {
         id: "dashboards",
         title: "Dashboards & Internal Tools",
         sign: "Dashboards & Internal Tools",
-        description: "Replace spreadsheets and manual chaos with a dashboard your team actually uses. Cut hours of weekly admin without adding headcount.",
-        items: ["Data visualisation & reporting", "Role-based access & permissions", "Real-time data updates", "Integrations with existing tools"],
-        tag: "2–6 weeks"
+        description: "Admin portals that bring daily operations into one place, where each person sees what their role and area allow.",
+        items: ["Dashboards, reports & export", "Role-based access & permissions", "Approval workflows", "Maps & drawn zones"],
+        tag: "Example: KAPS admin portal"
     },
     {
         id: "apps",
         title: "Web & Mobile Apps (React + React Native)",
         sign: "Web & Mobile Apps",
-        description: "Responsive web apps, and iOS and Android apps from one React Native codebase. Built so your team can maintain them.",
-        items: ["React / Next.js development", "React Native (Expo)", "Cross-platform mobile apps", "TypeScript & modern stack", "Performance optimisation", "SEO & Core Web Vitals"],
-        tag: "Flexible"
+        description: "Responsive web apps, and iOS and Android apps from one React Native codebase.",
+        items: ["React / Next.js development", "React Native (Expo)", "TypeScript", "Stripe payments & saved cards", "Apple & Google sign-in", "App Store & Google Play releases"],
+        tag: "Example: Sipstr customer app"
     },
     {
         id: "real-time",
         title: "Real-Time Systems",
         sign: "Real-Time Systems",
-        description: "Live feeds, notifications and queues, with retries and failures planned for from the start.",
-        items: ["WebSockets", "Redis queues", "Event-driven design", "Retry & failure handling"],
-        tag: "Speciality"
+        description: "Live orders, notifications and queues, designed for messages that arrive late, twice or at the same moment.",
+        items: ["WebSockets", "Redis queues", "Push notifications", "Retry & failure handling"],
+        tag: "Examples: KAPS and Sipstr"
     },
     {
         id: "fixing",
         title: "Fixing Existing Products",
         sign: "Fixing Existing Products",
-        description: "Slow load times, broken features, growing tech debt. I get up to speed fast and fix what's blocking your growth.",
-        items: ["Performance audit & fixes", "Bug fixing & refactoring", "Scalability improvements", "Code quality uplift"],
-        tag: "Flexible"
+        description: "Slow pages, broken features and code that's hard to change. I find the cause, fix it and add tests around the fix.",
+        items: ["Performance investigation", "Bug fixing & refactoring", "Access & payment checks", "Integration tests"],
+        tag: "Example: KAPS backend"
     },
     {
         id: "technical-lead",
         title: "Technical Lead",
         sign: "Technical Lead",
-        description: "Senior technical ownership without the full-time cost. Architecture decisions, code reviews, and a clear path forward.",
-        items: ["Architecture & stack decisions", "Engineering team mentorship", "Vendor & tech evaluation", "Monthly retainer available"],
-        tag: "Ongoing"
+        description: "Hands-on technical ownership: architecture decisions, code reviews and a clear plan for what to build next.",
+        items: ["Architecture & stack decisions", "Code reviews", "Shared components & standards", "Monthly retainer available"],
+        tag: "Example: Sipstr frontend and mobile"
     }
 ];
 
@@ -72,7 +72,7 @@ const signs = [
     { board: "bg-white text-ink", offset: "lg:ml-[8%]" },
 ];
 
-export default function Services() {
+export default function Consulting() {
     return (
         <>
             <Nav />
@@ -82,10 +82,10 @@ export default function Services() {
                         <div className="lg:pb-20">
                             <h1 className="type-title lg:!text-[clamp(5rem,8vw,9rem)]">What I can help you with</h1>
                             <p className="mt-7 max-w-lg text-xl leading-normal">
-                                End-to-end engineering for startups and scale-ups. From idea to production-ready, or fixing what&apos;s already breaking.
+                                End-to-end engineering for founders and businesses: building a new product, or improving one you already have.
                             </p>
                         </div>
-                        <nav aria-label="Services" className="relative flex flex-col justify-end lg:pb-16">
+                        <nav aria-label="Consulting services" className="relative flex flex-col justify-end lg:pb-16">
                             <span className="absolute inset-y-0 left-1/2 hidden w-5 -translate-x-1/2 bg-ink lg:-top-4 lg:block" aria-hidden="true" />
                             <ul className="relative grid gap-3 lg:gap-4">
                                 {services.map((service, i) => (

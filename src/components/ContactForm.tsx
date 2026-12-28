@@ -45,8 +45,8 @@ const Form = ({ topic, onTopicChange }: FormProps) => {
                 body: JSON.stringify({
                     _subject: `${hiring ? "Hiring" : "Project"} enquiry from ${name}`,
                     enquiry: topic,
-                    name, email, company, message,
-                    ...(hiring ? { role } : { budget, timeline }),
+                    name, email, message,
+                    ...(hiring ? { role, company } : { budget, timeline }),
                 }),
             });
             if (!res.ok) throw new Error(`Formspree returned ${res.status}`);
@@ -100,18 +100,18 @@ const Form = ({ topic, onTopicChange }: FormProps) => {
                 </div>
             </div>
 
-            <div className={hiring ? "grid gap-6 md:grid-cols-2" : ""}>
-                <div>
-                    <label htmlFor="contact-company" className={label}>Company<Optional /></label>
-                    <input autoComplete="organization" {...field("company")} />
-                </div>
-                {hiring && (
+            {hiring && (
+                <div className="grid gap-6 md:grid-cols-2">
                     <div>
-                        <label htmlFor="contact-role" className={label}>Role<Optional /></label>
-                        <input {...field("role")} />
+                        <label htmlFor="contact-role" className={label}>Role</label>
+                        <input required {...field("role")} />
                     </div>
-                )}
-            </div>
+                    <div>
+                        <label htmlFor="contact-company" className={label}>Company</label>
+                        <input required autoComplete="organization" {...field("company")} />
+                    </div>
+                </div>
+            )}
 
             <div>
                 <label htmlFor="contact-message" className={label}>{hiring ? "Tell me about the role" : "Tell me about your project"}</label>
