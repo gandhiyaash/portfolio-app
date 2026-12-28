@@ -5,8 +5,8 @@ import { ClosingCta } from "@/components/ClosingCta";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "About — Yash Gandhi | Full-Stack Engineer",
-    description: "Full-stack product engineer in Bangalore. Previously at Barclays and Saint-Gobain INDEC, now building client products end to end.",
+    title: "About | Yash Gandhi",
+    description: "Product engineer specialising in backend systems, based in Bangalore. Previously at Barclays and Saint-Gobain INDEC, now building client products.",
     alternates: { canonical: "/about" },
 };
 
@@ -22,18 +22,21 @@ const stack = [
 
 const timeline = [
     {
-        role: "Lead Engineer",
-        company: "Client Work",
-        description: "Led engineering on client platforms in on-demand delivery and logistics. Sipstr: built four production apps (customer, in-store tablet, driver, marketing site) and major vendor/admin portal features for a four-sided alcohol delivery marketplace. KAPS Admin: designed and built the operations admin portal (30+ modules) for a multi-city on-demand platform.",
+        role: "Consultant",
+        company: "Client products",
+        dates: "Jun 2025 – Present",
+        description: "Sipstr, an alcohol delivery marketplace: led frontend and mobile, built four apps (customer, in-store tablet, driver, marketing site) and contributed to the vendor and admin portals and the backend. KAPS, a multi-city on-demand platform: main engineer on the operations admin portal (30+ modules) and contributor on the backend, including the driver approval engine and area-based access.",
     },
     {
         role: "Backend / Platform Engineer",
         company: "Barclays",
+        dates: "Jun 2023 – May 2025",
         description: "Worked in a team migrating trade data from a legacy database to AWS S3. Co-wrote the Python scripts that sorted trades by business rules, keeping some on-premises and sending the rest to S3 as Parquet files. Used a job scheduler to run the jobs, and AWS Glue and Athena to test the migrated data.",
     },
     {
         role: "Robotic Process Automation Consultant",
         company: "Saint-Gobain INDEC",
+        dates: "Feb 2019 – Jun 2020",
         description: "Built bots across Web, SAP, Excel and Outlook automation, including invoice processing. Migrated automation workflows from Automation Anywhere v10 to v11 across production bots.",
     },
 ];
@@ -47,19 +50,19 @@ export default function About() {
                     <div className="shell pt-28 md:pt-36">
                         <h1 className="type-title">About me</h1>
                         <p className="mt-8 max-w-[26ch] text-[clamp(1.625rem,3.3vw,3.25rem)] leading-[1.12] font-bold tracking-[-0.03em] text-pretty md:mt-12 lg:max-w-[34ch]">
-                            I&apos;m a full-stack product engineer in Bangalore with 5+ years of experience building and shipping production systems.
+                            I&apos;m a product engineer specialising in backend systems, based in Bangalore, with 5+ years across product engineering, backend and data.
                         </p>
                     </div>
                     <CareerMap />
                     <div className="shell grid gap-6 pb-20 text-muted md:grid-cols-3 md:gap-12 md:pb-32">
                         <p>
-                            I started in automation at Saint-Gobain INDEC, then worked on data pipelines at Barclays, where reliability came first. Since then I&apos;ve led engineering on client products built from zero.
+                            I started in automation at Saint-Gobain INDEC, then worked on data pipelines at Barclays, where reliability came first. Since then I&apos;ve built client products as a consultant, from architecture to release.
                         </p>
                         <p>
                             That work includes a four-sided delivery marketplace with apps for customers, stores and drivers, and the operations portal for a multi-city transport platform.
                         </p>
                         <p>
-                            I have an MS in Computer Science from Stevens Institute of Technology and a BE in Information Technology from the University of Mumbai.
+                            I have an MS in Computer Science from Stevens Institute of Technology (2021 – 2022) and a BE in Information Technology from the University of Mumbai (2014 – 2018).
                         </p>
                     </div>
                 </header>
@@ -72,6 +75,7 @@ export default function About() {
                                 <div>
                                     <h3 className="type-heading">{item.company}</h3>
                                     <p className="mt-3 font-bold text-route">{item.role}</p>
+                                    <p className="text-muted">{item.dates}</p>
                                 </div>
                                 <p className="max-w-2xl text-muted">{item.description}</p>
                             </article>

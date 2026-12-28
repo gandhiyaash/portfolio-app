@@ -9,7 +9,7 @@ import { ProfileLinks } from "./ProfileLinks";
 
 const links = [
     { label: "Home", href: "/", covers: ["/"] },
-    { label: "Services", href: "/services", covers: ["/services"] },
+    { label: "Consulting", href: "/consulting", covers: ["/consulting"] },
     { label: "Case studies", href: "/experience", covers: ["/experience", "/sipstr", "/kaps"] },
     { label: "About", href: "/about", covers: ["/about"] },
 ];

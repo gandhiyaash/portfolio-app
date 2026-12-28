@@ -103,12 +103,12 @@ export default function SipstrCaseStudy() {
                 { title: "Drawn delivery zones instead of a radius", desc: "Admins draw zones on Google Maps, freehand or by uploading KML/KMZ files, so coverage matches real boundaries." },
                 { title: "Order updates that feel instant", desc: "Status changes appear immediately in the vendor portal, then reconcile with the server. Regular checks and push notifications bring in new orders." },
                 { title: "Menus that match each role", desc: "Permission-filtered menus and role-gated components mean store staff only see what they can act on." },
-                { title: "Safer payments", desc: "On the backend, I contributed to the rebuilt Stripe system with saved cards and off-session payments, served proof-of-delivery photos through presigned URLs, and restricted order access to the user who owns the order." },
+                { title: "Safer payments", desc: "A teammate built the Stripe payment module. I repaired its saved-card payment flow: the server now takes the amount from the order and checks who owns it, and Stripe's success and failure messages update the order. I also served proof-of-delivery photos through presigned URLs, and limited order tracking to the customer, the order's store staff, its driver and admins." },
             ]}
             outcomes={[
                 { value: "4 apps", label: "built: customer, store tablet, driver and marketing site" },
                 { value: "About 40", label: "screens in the customer app, from search to checkout and orders" },
-                { value: "2 stores", label: "the customer app is live on the App Store and Google Play" },
+                { value: "Available", label: "on the App Store and Google Play" },
             ]}
         />
     );

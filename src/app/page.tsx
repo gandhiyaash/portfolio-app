@@ -211,7 +211,7 @@ export default function Home() {
                             <p className="mt-8 max-w-2xl text-xl leading-normal">I start with the problem, choose the simplest design that solves it, and test the parts that would hurt most if they failed.</p>
                         </figure>
                         <RouteSteps steps={steps} />
-                        <Link href="/services" className="text-link mt-14 md:mt-20">See services</Link>
+                        <Link href="/consulting" className="text-link mt-14 md:mt-20">See consulting</Link>
                     </div>
                 </section>
 

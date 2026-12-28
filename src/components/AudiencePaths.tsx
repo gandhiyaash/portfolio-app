@@ -78,7 +78,7 @@ export const AudiencePaths = () => (
                 stops={[
                     { label: "A new product", detail: "Like Sipstr, whose customer app is live in both app stores", href: "/sipstr" },
                     { label: "A system to run your operations", detail: "Like KAPS, with approvals and access for each area", href: "/kaps" },
-                    { label: "An existing product that needs work", detail: "Performance, bugs and code that's hard to change", href: "/services" },
+                    { label: "An existing product that needs work", detail: "Performance, bugs and code that's hard to change", href: "/consulting" },
                 ]}
             >
                 <Link href={CONTACT_PROJECT} className="btn btn-solid">
