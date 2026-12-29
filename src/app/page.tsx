@@ -25,9 +25,9 @@ const sipstrPoints = [
 ];
 
 const kapsPoints = [
-    "Built the React admin portal from an empty repository as its main engineer: 30+ modules.",
+    "Built the React admin portal from an empty repository as its main engineer: 40+ pages.",
     "Designed and wrote the backend approval engine behind three-level driver KYC.",
-    "Made admin access follow each person's assigned area.",
+    "Built the shared check that keeps admins to their assigned area in bookings, dashboards and locations.",
 ];
 
 const areas = [
@@ -49,7 +49,7 @@ const areas = [
 ];
 
 const background = [
-    { place: "Client products", role: "Consultant", detail: "KAPS, an operations platform, and Sipstr, a delivery marketplace with apps in both stores." },
+    { place: "Client products", role: "Consultant", detail: "KAPS, an operations platform, and Sipstr, a delivery marketplace with its customer app in both stores." },
     { place: "Barclays", role: "Backend / platform engineer", detail: "Helped migrate trade data to AWS with Python, S3, Glue and Athena." },
     { place: "Saint-Gobain INDEC", role: "Automation consultant", detail: "Bots across SAP, Excel and Outlook, including invoice processing." },
 ];
@@ -69,7 +69,7 @@ export default function Home() {
                         <div className="relative z-10 mt-5 lg:mt-8 lg:mb-8 lg:w-[37%]">
                             <p className="mb-3 max-w-2xl text-xl leading-snug font-bold lg:text-2xl lg:leading-snug">I turn business problems into <span className="whitespace-nowrap">end-to-end</span> working systems.</p>
                             <p className="max-w-2xl leading-normal lg:text-xl lg:leading-normal">
-                                I&apos;m Yash Gandhi, based in Bangalore, with 5+ years across product engineering, backend and data. I take products from architecture to release.
+                                I&apos;m Yash Gandhi, based in Bangalore, with 5+ years across product engineering, backend, data and automation. I take products from architecture to release.
                             </p>
                             <div className="mt-6 flex flex-wrap gap-2.5 lg:gap-3">
                                 <a href="#work" className="btn btn-solid whitespace-nowrap">
@@ -129,7 +129,7 @@ export default function Home() {
                     <article className="shell grid gap-12 overflow-x-clip pt-24 pb-24 md:pt-36 md:pb-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:items-center lg:gap-20">
                         <div>
                             <h3 className="text-[clamp(5rem,14vw,14rem)] leading-[0.85] font-black tracking-[-0.06em]">Sipstr</h3>
-                            <p className="mt-3 font-bold md:mt-5">A whole product, live on the App Store and Google Play</p>
+                            <p className="mt-3 font-bold md:mt-5">Four apps, with the customer app live on the App Store and Google Play</p>
                             <p className="type-sub mt-6 !font-bold">An alcohol delivery marketplace connecting customers, stores, drivers and admins.</p>
                             <ul className="mt-6">
                                 {sipstrPoints.map(point => <li key={point} className="border-t border-rule py-4 text-muted">{point}</li>)}

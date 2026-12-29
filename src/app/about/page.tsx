@@ -17,15 +17,22 @@ const stack = [
     { category: "Data", items: ["PostgreSQL", "PostGIS", "Redis", "Supabase"] },
     { category: "Infrastructure", items: ["AWS", "Docker", "CI/CD", "Vercel"] },
     { category: "Payments & Integrations", items: ["Stripe", "Firebase", "Google Maps", "Razorpay"] },
+    { category: "Testing", items: ["JUnit", "Testcontainers"] },
     { category: "Automation", items: ["RPA (Automation Anywhere)", "Data pipelines"] },
 ];
 
 const timeline = [
     {
         role: "Consultant",
-        company: "Client products",
+        company: "KAPS",
+        dates: "Jan 2026 – Present",
+        description: "A multi-city on-demand platform, in client testing. Main engineer on the operations admin portal (40+ pages) and contributor on the backend, where I designed and wrote the driver approval engine, built the shared area check, and made payouts and payment messages safe to repeat.",
+    },
+    {
+        role: "Consultant",
+        company: "Sipstr",
         dates: "Jun 2025 – Present",
-        description: "Sipstr, an alcohol delivery marketplace: led frontend and mobile, built four apps (customer, in-store tablet, driver, marketing site) and contributed to the vendor and admin portals and the backend. KAPS, a multi-city on-demand platform: main engineer on the operations admin portal (30+ modules) and contributor on the backend, where I designed and wrote the driver approval engine and worked on area-based access.",
+        description: "An alcohol delivery marketplace. Led frontend and mobile, built four apps (customer, in-store tablet, driver, marketing site) and contributed to the vendor and admin portals and the backend.",
     },
     {
         role: "Backend / Platform Engineer",
@@ -50,7 +57,7 @@ export default function About() {
                     <div className="shell pt-28 md:pt-36">
                         <h1 className="type-title">About me</h1>
                         <p className="mt-8 max-w-[26ch] text-[clamp(1.625rem,3.3vw,3.25rem)] leading-[1.12] font-bold tracking-[-0.03em] text-pretty md:mt-12 lg:max-w-[34ch]">
-                            I&apos;m a product engineer specialising in backend systems, based in Bangalore, with 5+ years across product engineering, backend and data.
+                            I&apos;m a product engineer specialising in backend systems, based in Bangalore, with 5+ years across product engineering, backend, data and automation.
                         </p>
                     </div>
                     <CareerMap />
@@ -71,7 +78,7 @@ export default function About() {
                     <div className="shell py-20 md:py-32">
                         <h2 className="type-title mb-12 md:mb-20">Experience</h2>
                         {timeline.map(item => (
-                            <article key={item.role} className="rise grid gap-5 border-t-2 border-rule py-9 md:grid-cols-2 md:gap-14 md:py-12">
+                            <article key={item.company} className="rise grid gap-5 border-t-2 border-rule py-9 md:grid-cols-2 md:gap-14 md:py-12">
                                 <div>
                                     <h3 className="type-heading">{item.company}</h3>
                                     <p className="mt-3 font-bold text-route">{item.role}</p>

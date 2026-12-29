@@ -9,7 +9,7 @@ import { sipstr } from "@/lib/shots";
 
 export const metadata: Metadata = {
     title: "Sipstr case study | Yash Gandhi",
-    description: "Building the customer, store tablet and driver apps for an alcohol delivery marketplace, live on the App Store and Google Play.",
+    description: "Building the customer, store tablet and driver apps for an alcohol delivery marketplace. The customer app is live on the App Store and Google Play.",
     alternates: { canonical: "/sipstr" },
 };
 
@@ -61,10 +61,10 @@ export default function SipstrCaseStudy() {
         <CaseStudyLayout
             ground="ground-orange"
             title="Sipstr"
-            subtitle="An alcohol delivery marketplace connecting customers, stores, drivers and admins. I led engineering and built four of its apps."
+            subtitle="An alcohol delivery marketplace connecting customers, stores, drivers and admins. I led frontend and mobile, and built four of its apps."
             tags={["React Native", "Expo", "React", "Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "Firebase", "Stripe"]}
             role="Lead engineer on frontend and mobile, contributor on the backend"
-            status="Live on the App Store and Google Play"
+            status="Customer app live on the App Store and Google Play"
             links={<StoreLinks />}
             heroVisual={<HeroDevices />}
             visual={<Gallery />}
@@ -109,7 +109,7 @@ export default function SipstrCaseStudy() {
             outcomes={[
                 { value: "4 apps", label: "built: customer, store tablet, driver and marketing site" },
                 { value: "About 40", label: "screens in the customer app, from search to checkout and orders" },
-                { value: "Available", label: "on the App Store and Google Play" },
+                { value: "Live", label: "customer app on the App Store and Google Play" },
             ]}
         />
     );
