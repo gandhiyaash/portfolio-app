@@ -57,7 +57,7 @@ export default function CaseStudies() {
                     <Case
                         ground="ground-teal"
                         title="KAPS"
-                        status="Client project"
+                        status="Client project, in client testing"
                         summary="The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services."
                         tags={["React 19", "TypeScript", "RTK Query", "Java 21", "Spring Boot", "PostgreSQL", "Redis"]}
                         href="/kaps"

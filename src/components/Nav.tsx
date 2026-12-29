@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { CONTACT_PROJECT } from "@/lib/links";
+import { CONTACT_HIRING, CONTACT_PROJECT } from "@/lib/links";
 import { Logo } from "./Logo";
 import { ProfileLinks } from "./ProfileLinks";
 
@@ -24,6 +24,8 @@ export const Nav = () => {
     const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 16, () => false);
     const [menuOpen, setMenuOpen] = useState(false);
     const toggleRef = useRef<HTMLButtonElement>(null);
+    // Client work starts from the consulting page; everywhere else the contact form opens on hiring.
+    const contactHref = pathname === "/consulting" ? CONTACT_PROJECT : CONTACT_HIRING;
     const current = links.findIndex(link => link.covers.includes(pathname));
 
     useEffect(() => {
@@ -60,7 +62,7 @@ export const Nav = () => {
                                 {link.label}
                             </Link>
                         ))}
-                        <Link href={CONTACT_PROJECT} className="btn ml-2 lg:ml-3 !min-h-11 bg-ink !px-5 text-base text-white hover:bg-teal">Start a project</Link>
+                        <Link href={contactHref} className="btn ml-2 lg:ml-3 !min-h-11 bg-ink !px-5 text-base text-white hover:bg-teal">Contact</Link>
                     </nav>
 
                     <button ref={toggleRef} type="button" className="-mr-2 flex size-12 flex-col items-center justify-center gap-[7px] md:hidden" aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(open => !open)}>
@@ -86,7 +88,7 @@ export const Nav = () => {
                         ))}
                         </ul>
                     </div>
-                    <Link href={CONTACT_PROJECT} onClick={() => setMenuOpen(false)} className="btn btn-solid mt-auto">Start a project</Link>
+                    <Link href={contactHref} onClick={() => setMenuOpen(false)} className="btn btn-solid mt-auto">Contact</Link>
                     <div className="mt-4 flex justify-center"><ProfileLinks /></div>
                 </nav>
             </div>

@@ -49,7 +49,7 @@ const stories: Story[] = [
     {
         title: "Two reviewers, one decision",
         problem: "Two admins can open the same driver application and decide on it at the same moment.",
-        solution: "My approval engine locks the application while a decision is saved, and the database accepts only one decision per level.",
+        solution: "I designed the approval engine so that it locks the application while a decision is saved, and the database accepts only one decision per level.",
         proof: "In 20 out of 20 simultaneous attempts on a real Postgres database, exactly one decision counted.",
     },
     {
@@ -85,7 +85,8 @@ export default function KapsCaseStudy() {
             title="KAPS"
             subtitle="The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services across Indian cities."
             tags={["React 19", "TypeScript", "RTK Query", "Java 21", "Spring Boot", "PostgreSQL", "PostGIS", "Redis"]}
-            role="Main engineer on the admin portal, contributor on the backend team"
+            role="Main engineer on the admin portal. On the backend team, I designed and wrote the approval engine."
+            status="In client testing, not yet launched"
             links={<KapsLinks />}
             problem="The client needed an operations platform that could grow city by city. Super admins decide which services run where and what customers pay. Regional admins handle daily work, but only within their own area. Prices vary by city, vehicle and time of day, and every driver has to be verified before taking jobs."
             constraints={[
@@ -119,7 +120,7 @@ export default function KapsCaseStudy() {
                 />
             }
             tradeoffs={[
-                { title: "Three-level driver approval", desc: "I wrote the approval engine behind driver KYC and built the review side of the flow; a teammate built partner submission." },
+                { title: "Three-level driver approval", desc: "I designed and wrote the approval engine behind driver KYC and built the review side of the flow; a teammate built partner submission." },
                 { title: "Booking zones drawn on the map", desc: "Admins can draw an area and switch bookings on or off inside it. A zone overrides its PIN codes, and where zones overlap, the smallest one decides. It builds on a region hierarchy made by teammates." },
                 { title: "One offer at a time", desc: "Teammates built the driver matching. I added a per-driver queue in Redis, so a driver sees one booking offer at a time. Its tests use a mocked Redis; it hasn't been tested against a real one." },
                 { title: "One component kit for the whole portal", desc: "I moved the portal onto shared components and design tokens, so new pages start from the same parts." },

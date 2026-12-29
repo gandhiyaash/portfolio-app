@@ -2,19 +2,30 @@ import { type RefObject, useEffect, useRef, useState } from "react";
 
 const STOP_MS = 2600;
 
-/** Steps through a hero stage once, then waits for the visitor. */
-export const useStagePlayer = (stopCount: number) => {
+/** Steps through a hero stage once, starting when its controls are on screen, then waits for the visitor. */
+export const useStagePlayer = (stopCount: number, controls: RefObject<HTMLElement | null>) => {
     const [stop, setStop] = useState(0);
     const [playing, setPlaying] = useState(false);
     const touched = useRef(false);
 
     useEffect(() => {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const start = setTimeout(() => {
-            if (!touched.current) setPlaying(true);
-        }, 600);
-        return () => clearTimeout(start);
-    }, []);
+        const node = controls.current;
+        if (!node || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let start: ReturnType<typeof setTimeout>;
+        const observer = new IntersectionObserver(([entry]) => {
+            clearTimeout(start);
+            if (!entry.isIntersecting) return;
+            start = setTimeout(() => {
+                observer.disconnect();
+                if (!touched.current) setPlaying(true);
+            }, 600);
+        }, { threshold: 0.6 });
+        observer.observe(node);
+        return () => {
+            clearTimeout(start);
+            observer.disconnect();
+        };
+    }, [controls]);
 
     useEffect(() => {
         if (!playing) return;

@@ -15,22 +15,26 @@ const stops = [
     { label: "Driver active", shot: kaps.approval4, tracker: { x: 280, y: 422, width: 340, height: 84 } },
 ];
 
+/** The same for a screenshot and its enlarged detail, so the browser downloads each file once. */
+const SIZES = "(min-width: 768px) 110vw, 300vw";
+
 /** Follows one KAPS driver application through its three approvals. Swap for OrderStage to show Sipstr in the hero. */
 export const KapsStage = () => {
     const scene = useRef<HTMLDivElement>(null);
-    const { stop, playing, goTo, togglePlay } = useStagePlayer(stops.length);
+    const controls = useRef<HTMLDivElement>(null);
+    const { stop, playing, goTo, togglePlay } = useStagePlayer(stops.length, controls);
     useLean(scene);
 
     return (
         <>
             {/* On wide screens the width follows the height left under the headline, so the two never overlap */}
-            <div className="stage pointer-events-none md:mx-auto md:w-[88%] lg:absolute lg:right-0 lg:bottom-[9.25rem] lg:w-[min(54vw,max(30rem,calc((100svh-15.5rem-min(12vw,12.4rem))*1.5)))] 2xl:right-[2vw]">
+            <div className="stage pointer-events-none md:mx-auto md:w-[88%] lg:absolute lg:right-0 lg:bottom-[9.25rem] lg:w-[min(56vw,max(36rem,calc((100svh-24rem)*1.6)))] 2xl:right-[2vw]">
                 <div ref={scene} className="stage-scene stage-scene-portal">
                     <div className="stage-portal">
                         <DeviceFrame kind="browser">
                             <div className="stage-strip" style={{ transform: `translateX(${-100 * stop}%)` }}>
                                 {stops.map(({ label, shot }, i) => (
-                                    <Image key={label} src={shot.src} alt={shot.alt} aria-hidden={i !== stop} width={shot.width} height={shot.height} sizes="(min-width: 1024px) 54vw, (min-width: 768px) 80vw, 150vw" quality={90} loading="eager" className="block h-auto w-full shrink-0" />
+                                    <Image key={label} src={shot.src} alt={shot.alt} aria-hidden={i !== stop} width={shot.width} height={shot.height} sizes={SIZES} quality={90} loading="eager" fetchPriority={i === 0 ? "high" : "low"} className="block h-auto w-full shrink-0" />
                                 ))}
                             </div>
                         </DeviceFrame>
@@ -39,21 +43,21 @@ export const KapsStage = () => {
                     <div className="stage-tracker" aria-hidden="true">
                         {stops.map(({ label, shot, tracker }, i) => (
                             <div key={label} className={`transition-opacity duration-500 ${i > 0 ? "absolute inset-0" : ""} ${i === stop ? "opacity-100" : "opacity-0"}`}>
-                                <Crop shot={shot} region={tracker} sizes="(min-width: 768px) 110vw, 300vw" />
+                                <Crop shot={shot} region={tracker} sizes={SIZES} />
                             </div>
                         ))}
                     </div>
                 </div>
             </div>
 
-            <div className="relative lg:mt-auto" role="group" aria-label="Follow a driver application through KAPS">
+            <div ref={controls} className="relative lg:mt-auto" role="group" aria-label="Follow a driver application through KAPS">
                 <div className="shell lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] lg:items-start">
                     <div className="relative z-10 mb-4 flex flex-row-reverse items-center justify-end gap-3 lg:mb-0 lg:flex-col lg:items-start lg:gap-0">
                         <span className="pt-1 font-bold lg:h-[30px] lg:pt-0 lg:text-base lg:leading-8">
                             <span className="lg:hidden">I wrote the approval engine behind this flow</span>
                             <span className="hidden lg:inline">Follow a driver</span>
                         </span>
-                        <button type="button" onClick={togglePlay} className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-white hover:text-ink" aria-label={playing ? "Pause the application" : "Play the application"}>
+                        <button type="button" onClick={togglePlay} className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-white hover:text-ink" aria-label={playing ? "Pause the approval demo" : "Play the approval demo"}>
                             <Icon name={playing ? "pause" : "play"} />
                         </button>
                     </div>
