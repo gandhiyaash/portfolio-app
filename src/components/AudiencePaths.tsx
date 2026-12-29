@@ -53,7 +53,7 @@ export const AudiencePaths = () => (
                 continues
                 audience="Hiring teams"
                 title="Looking for an engineer who can own complex problems?"
-                intro="See the backend problems I've solved, how I tested the solutions, and which parts were mine."
+                intro="See the backend problems I've solved, how I tested the solutions, and which parts were mine. I prefer remote roles, or in person in Bangalore."
                 stops={[
                     { label: "KAPS", detail: "Approvals, access control and simultaneous decisions", href: "/kaps" },
                     { label: "Sipstr", detail: "Customer, store and driver apps for one marketplace", href: "/sipstr" },

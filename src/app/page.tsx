@@ -9,7 +9,6 @@ import { MagnifiedDevice } from "@/components/MagnifiedDevice";
 import { Nav } from "@/components/Nav";
 import { ProfileLinks } from "@/components/ProfileLinks";
 import { ResumeLink } from "@/components/ResumeLink";
-import { RouteSteps } from "@/components/RouteSteps";
 import { KapsLinks, StoreLinks } from "@/components/ProjectLinks";
 import { kaps, sipstr } from "@/lib/shots";
 
@@ -27,7 +26,7 @@ const sipstrPoints = [
 
 const kapsPoints = [
     "Built the React admin portal from an empty repository as its main engineer: 30+ modules.",
-    "Wrote the approval engine behind three-level driver KYC.",
+    "Designed and wrote the backend approval engine behind three-level driver KYC.",
     "Made admin access follow each person's assigned area.",
 ];
 
@@ -51,15 +50,8 @@ const areas = [
 
 const background = [
     { place: "Client products", role: "Consultant", detail: "KAPS, an operations platform, and Sipstr, a delivery marketplace with apps in both stores." },
-    { place: "Barclays", role: "Backend / platform engineer", detail: "Migrating trade data to AWS with Python, S3, Glue and Athena." },
+    { place: "Barclays", role: "Backend / platform engineer", detail: "Helped migrate trade data to AWS with Python, S3, Glue and Athena." },
     { place: "Saint-Gobain INDEC", role: "Automation consultant", detail: "Bots across SAP, Excel and Outlook, including invoice processing." },
-];
-
-const steps = [
-    { title: "Understand the problem", detail: "I learn your business, users and constraints before writing code." },
-    { title: "Agree the scope", detail: "You get a clear scope, a realistic timeline and technology that fits your stage." },
-    { title: "Build in the open", detail: "You see working progress every week, so changes happen early." },
-    { title: "Hand over properly", detail: "Deployed, tested and documented, so your team can own it without me." },
 ];
 
 export default function Home() {
@@ -67,19 +59,19 @@ export default function Home() {
         <>
             <Nav />
             <main id="main">
-                {/* On wide screens the height leaves room for the devices below the headline */}
-                <section className="ground-teal relative flex flex-col overflow-hidden lg:min-h-[min(23rem+37vw,71rem)]">
-                    <div className="shell pt-20 md:pt-28">
+                {/* On wide screens the hero fills the window, so the demo and its controls show together */}
+                <section className="ground-teal relative flex flex-col overflow-hidden lg:min-h-[min(100svh,71rem)]">
+                    <div className="shell pt-20 md:pt-28 lg:pt-24">
                         <h1 className="type-hero type-hero-long relative z-10">
                             Product Engineer specialising <br className="hidden lg:block" />
                             in Backend Systems
                         </h1>
-                        <div className="relative z-10 mt-5 lg:mt-10 lg:mb-14 lg:w-[30%]">
+                        <div className="relative z-10 mt-5 lg:mt-8 lg:mb-8 lg:w-[37%]">
                             <p className="mb-3 max-w-2xl text-xl leading-snug font-bold lg:text-2xl lg:leading-snug">I turn business problems into <span className="whitespace-nowrap">end-to-end</span> working systems.</p>
                             <p className="max-w-2xl leading-normal lg:text-xl lg:leading-normal">
                                 I&apos;m Yash Gandhi, based in Bangalore, with 5+ years across product engineering, backend and data. I take products from architecture to release.
                             </p>
-                            <div className="mt-6 flex flex-wrap gap-2.5 lg:mt-8 lg:gap-3">
+                            <div className="mt-6 flex flex-wrap gap-2.5 lg:gap-3">
                                 <a href="#work" className="btn btn-solid whitespace-nowrap">
                                     Explore my work
                                     <Icon name="arrowDown" />
@@ -104,18 +96,18 @@ export default function Home() {
                             <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-20">
                                 <h3 className="text-[clamp(5rem,14vw,14rem)] leading-[0.8] font-black tracking-[-0.06em]">KAPS</h3>
                                 <div className="max-w-2xl">
-                                    <p className="mb-3 font-bold text-route">Backend and operations</p>
+                                    <p className="mb-3 font-bold text-route">Backend and operations, in client testing</p>
                                     <p className="type-sub !font-bold">The operations portal for an on-demand platform covering goods transport, cabs, cranes, drivers and handyman services.</p>
                                 </div>
                             </div>
                             <figure className="mt-14 md:mt-20">
-                                <div className="lay-flat max-md:w-[175%] lg:mx-auto lg:w-[86%]">
+                                <div className="lay-flat max-md:-ml-[60%] max-md:w-[175%] lg:mx-auto lg:w-[86%]">
                                     <MagnifiedDevice
                                         kind="browser"
                                         shot={kaps.coverage}
                                         sizes="(min-width: 1024px) 78vw, (min-width: 768px) 92vw, 165vw"
                                         region={{ x: 555, y: 336, width: 545, height: 84 }}
-                                        detailClassName="-bottom-[9%] left-[2%] w-[50%] md:-bottom-[7%] md:left-auto md:-right-[2%] md:w-[52%]"
+                                        detailClassName="-bottom-[9%] left-[35.5%] w-[55%] md:-bottom-[7%] md:left-auto md:-right-[2%] md:w-[52%]"
                                         detailSizes="(min-width: 768px) 170vw, 330vw"
                                     />
                                 </div>
@@ -205,13 +197,12 @@ export default function Home() {
                 <section className="ground-yellow overflow-clip">
                     <div className="shell py-20 md:py-32">
                         <h2 className="font-bold">How I work</h2>
-                        <figure className="rise mt-5 mb-14 md:mb-24">
+                        <figure className="rise mt-5">
                             <blockquote className="type-title max-w-[16ch]">“Simplicity is prerequisite for reliability.”</blockquote>
                             <figcaption className="mt-5 font-bold">Edsger W. Dijkstra, computer scientist</figcaption>
                             <p className="mt-8 max-w-2xl text-xl leading-normal">I start with the problem, choose the simplest design that solves it, and test the parts that would hurt most if they failed.</p>
                         </figure>
-                        <RouteSteps steps={steps} />
-                        <Link href="/consulting" className="text-link mt-14 md:mt-20">See consulting</Link>
+                        <Link href="/consulting" className="text-link mt-8">How a client project runs</Link>
                     </div>
                 </section>
 

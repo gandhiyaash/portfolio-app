@@ -25,7 +25,7 @@ const timeline = [
         role: "Consultant",
         company: "Client products",
         dates: "Jun 2025 – Present",
-        description: "Sipstr, an alcohol delivery marketplace: led frontend and mobile, built four apps (customer, in-store tablet, driver, marketing site) and contributed to the vendor and admin portals and the backend. KAPS, a multi-city on-demand platform: main engineer on the operations admin portal (30+ modules) and contributor on the backend, including the driver approval engine and area-based access.",
+        description: "Sipstr, an alcohol delivery marketplace: led frontend and mobile, built four apps (customer, in-store tablet, driver, marketing site) and contributed to the vendor and admin portals and the backend. KAPS, a multi-city on-demand platform: main engineer on the operations admin portal (30+ modules) and contributor on the backend, where I designed and wrote the driver approval engine and worked on area-based access.",
     },
     {
         role: "Backend / Platform Engineer",

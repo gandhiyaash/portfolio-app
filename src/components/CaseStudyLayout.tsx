@@ -11,6 +11,7 @@ interface CaseStudyProps {
     subtitle: string;
     tags: string[];
     role: string;
+    status: string;
     links?: ReactNode;
     heroVisual: ReactNode;
     visual: ReactNode;
@@ -39,6 +40,7 @@ export const CaseStudyLayout = (props: CaseStudyProps) => (
                         <div className="max-w-2xl lg:pb-2">
                             <p className="type-sub !font-bold">{props.subtitle}</p>
                             <p className="mt-5"><span className="font-bold">My role: </span>{props.role}</p>
+                            <p className="mt-1"><span className="font-bold">Status: </span>{props.status}</p>
                             {props.links && <div className="mt-3">{props.links}</div>}
                         </div>
                     </div>

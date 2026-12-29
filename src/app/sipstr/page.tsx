@@ -64,6 +64,7 @@ export default function SipstrCaseStudy() {
             subtitle="An alcohol delivery marketplace connecting customers, stores, drivers and admins. I led engineering and built four of its apps."
             tags={["React Native", "Expo", "React", "Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "Firebase", "Stripe"]}
             role="Lead engineer on frontend and mobile, contributor on the backend"
+            status="Live on the App Store and Google Play"
             links={<StoreLinks />}
             heroVisual={<HeroDevices />}
             visual={<Gallery />}
@@ -103,7 +104,7 @@ export default function SipstrCaseStudy() {
                 { title: "Drawn delivery zones instead of a radius", desc: "Admins draw zones on Google Maps, freehand or by uploading KML/KMZ files, so coverage matches real boundaries." },
                 { title: "Order updates that feel instant", desc: "Status changes appear immediately in the vendor portal, then reconcile with the server. Regular checks and push notifications bring in new orders." },
                 { title: "Menus that match each role", desc: "Permission-filtered menus and role-gated components mean store staff only see what they can act on." },
-                { title: "Safer payments", desc: "A teammate built the Stripe payment module. I repaired its saved-card payment flow: the server now takes the amount from the order and checks who owns it, and Stripe's success and failure messages update the order. I also served proof-of-delivery photos through presigned URLs, and limited order tracking to the customer, the order's store staff, its driver and admins." },
+                { title: "Payments and private data", desc: "A teammate built the Stripe payment module. I worked on its saved-card flow: the amount comes from the order on the server, ownership is checked before a charge, and Stripe's success and failure messages update the order. Proof-of-delivery photos are served through presigned URLs, and only the customer, the order's store staff, its driver and admins can track an order." },
             ]}
             outcomes={[
                 { value: "4 apps", label: "built: customer, store tablet, driver and marketing site" },

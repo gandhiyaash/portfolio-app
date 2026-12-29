@@ -30,7 +30,8 @@ const Screens = ({ screens, current, sizes }: { screens: Shot[]; current: number
 /** Follows one Sipstr order from the customer's phone to the store's tablet. Plays once, then waits for the visitor. */
 export const OrderStage = () => {
     const scene = useRef<HTMLDivElement>(null);
-    const { stop, playing, goTo, togglePlay } = useStagePlayer(stops.length);
+    const controls = useRef<HTMLDivElement>(null);
+    const { stop, playing, goTo, togglePlay } = useStagePlayer(stops.length, controls);
     const { holder, screen } = stops[stop];
     useLean(scene);
 
@@ -51,7 +52,7 @@ export const OrderStage = () => {
                 </div>
             </div>
 
-            <div className="relative lg:mt-auto" role="group" aria-label="Follow an order through Sipstr">
+            <div ref={controls} className="relative lg:mt-auto" role="group" aria-label="Follow an order through Sipstr">
                 <div className="shell lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] lg:items-start">
                     <div className="relative z-10 mb-4 flex flex-row-reverse items-center justify-end gap-3 lg:mb-0 lg:flex-col lg:items-start lg:gap-0">
                         <span className="pt-1 font-bold lg:h-[30px] lg:pt-0 lg:text-base lg:leading-8">Follow an order</span>
